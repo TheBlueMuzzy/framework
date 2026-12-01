@@ -518,7 +518,7 @@ Done when: /checkup lists every line of ~/.claude/CLAUDE.md and each project's C
 Why: nothing checks CLAUDE.md's pointers today (2026-12-01 helper read: the checkup skill doesn't look at CLAUDE.md); a wrong line costs a long detour every time it's followed (playbook: Shoja, Hric).
 - [x] 🤖 1. A script that reads the CLAUDE.md files, picks out the paths, `config/…` / `references/…` names, hook names and /commands, and checks each exists (~ and dev/ resolved per machine) — ~/.claude/config/bmuz/scripts/claude-md-check.mjs
 - [x] 🤖 2. Tests red first (a made-up CLAUDE.md with good and broken pointers) — in test-scripts.mjs
-- [ ] 🤖 3. /checkup runs it and reports the broken lines in its card, each with a proposed fix — ~/.claude/skills/checkup/SKILL.md
+- [x] 🤖 3. /checkup runs it and reports the broken lines in its card, each with a proposed fix — ~/.claude/skills/checkup/SKILL.md
 - [ ] 🤖 4. Run it on this PC and put the findings in this section's Notes (no fixes yet)
 Check: test-scripts green · a run on the PC lists its findings.
 
@@ -526,4 +526,5 @@ Notes (F239 — CLAUDE.md checked against reality, f239-builder 2026-12-01):
 - Tasks 1–2: `node ~/.claude/config/bmuz/scripts/claude-md-check.mjs` (plain words) or `--json`; always exit 0. Reads ~/.claude/CLAUDE.md and every CLAUDE.md 4 folders deep under ~/Documents/dev (skips node_modules, .git, .scratch, .claude worktrees, Unity Library/Temp). Suite `claude-md-check`: 11 tests, red first (no script), then green; full test-scripts 446 passed, 0 failed.
 - What counts as a pointer: backticked paths (a `/`, a file ending, or a dotfile), `~/…` / `C:\…` / `config/…` / `references/…` / `templates/…` / `dev/…` in plain words too, hook names inside a mark's brackets (`① (guard-git, live-push)`) and the rule ID after one (`handoff-check HC11` → rules/handoff-check/HC11.*.mjs), and /commands (a skill folder, an installed plugin's skill or command, or a short built-in list). Code blocks and `<placeholder>` paths are skipped; ~ = this machine's home folder, never a hardcoded user name.
 - Surprise: the first PC run said 7 broken; 4 were the script misreading prose, fixed in the script with a test each — a bare name in the folder named earlier on the line (`…\PC-Help\` — read `PC-STATUS.md`), GSD's `phases/` (it lives in `.planning/phases/`), and "the /command route" (a word, not a command). A capital first part (`Unlit/Transparent`, a Unity shader) and a backticked word after "branch" (`archive/goops-v1`) are not folders either.
+- Task 3: /checkup step 1 runs the script after checkup.sh ①; step 2 has a "CLAUDE.md pointers" bullet (where did it go → one fix per line; a misread → fix the script and its test, not the CLAUDE.md; no CLAUDE.md edit without Muzzy's OK ③); the card has a `CLAUDE.md:` line. rule-kind --all lists none of the new lines as unmarked.
 
