@@ -670,9 +670,9 @@ Goal (Muzzy 2026-11-08: "games are on hold until you can discover, define, devel
 - ✅ F235 🐞 Fixes from the Sirius Smugglers live look — (2026-11-14, Muzzy: "ok") the 13 findings of rerun 3: the lock gate, BMUZ bugs routed to BMUZ, ask once where it's used, question craft, page links + a real scope chart, decisions said in passing recorded — must:bmuz-1.0 · needs: F234 · sprint 67
 - 🔨 F236 🔧 BMUZ hands back with a card — (2026-11-15, Muzzy, Sirius Smugglers Design live look: "still running into situations where it asks me to do something, but it doesn't show me what I'm supposed to do (or answer). the way you layout Done: You'll See:, Try It:, Proof, Your To-dos: Questions: blocks are great, and that should be mirrored… in BMUZ… don't drop the question cards"; picks: "your pick (no proof)" and "two steps") every time BMUZ hands the turn to the creative mid-stage, the engine writes a short card in one message: Done (what just happened), Try it (what to open: sketch links opened for them like the project page, never a bare file:/// link), Your to-do (the one thing to do now), then the question box last; a sketch asks "Played it?" before "Did it answer the question?"; no bare "Type your answer below." (it always says what it waits for); a check refuses a hand-back without the card. Builds on F213 — Engine-written hand-off card (the end-of-stage card). Seen: after S01's "Yes, keep… paste your values" only "Type your answer below."; S02's ready line and "Did S02 answer?" came in separate turns before he had played it. Waits until his Design live look is done (his run reads the bmuz code) — must:bmuz-1.0 · needs: F235 · sprint 67
 - ⏳ F237 🔧 Tests written before the build — (2026-12-01, from Muzzy's Berlin summit playbook: Sogl, Bodrov, Zilberfeld, Diamantopoulos/Theodorou) in the Develop pipeline's build flow, a fresh helper that sees only the brief and the rulebook writes the feature's tests first; the engine runs them and records that they fail (red seen) before the builder starts; the builder may not change those test files (the existing test fingerprint refuses it); rules and game logic only, look/feel tasks keep today's way. Builds on F216 — Develop pipeline (its builder, reviewer and confirmer stay). Weighed: a test the builder didn't write can't be bent to fit the code · costs one more helper per feature. Built before Muzzy's F216 live look, so he looks once — should:bmuz-1.0 · needs: F216, F236
-- 🔨 F238 🔧 Safety backstops — (2026-12-01, Berlin playbook: Ostrovsky, Pistunovich, Kitze) the holes the git guard leaves: reading .env and key files, recursive deletes outside the project, and the always-allowed `git reset` / `git push` lines in settings.local.json narrowed; deny rules plus guard tests in test-hooks; kept by F223 — Hook diet as a safety hook — should:bmuz-1.0 · sprint 67
+- ✅ F238 🔧 Safety backstops — (2026-12-01, Berlin playbook: Ostrovsky, Pistunovich, Kitze) the holes the git guard leaves: reading .env and key files, recursive deletes outside the project, and the always-allowed `git reset` / `git push` lines in settings.local.json narrowed; deny rules plus guard tests in test-hooks; kept by F223 — Hook diet as a safety hook — should:bmuz-1.0 · sprint 67
 - ⏳ F240 🧱 BMUZ on the laptop — (split from F212 — BMUZ plugin on the PC, 2026-12-01; Muzzy: "I won't do laptop installs until we're at major stopping points/milestones") pull bmuz + framework, the same install line, a fresh project shows the band — done once, when BMUZ 1.0 is otherwise finished — must:bmuz-1.0 · needs: F224
-- 🔨 F239 🔧 CLAUDE.md checked against reality — (2026-12-01, Berlin playbook: Shoja, Hric) /checkup reads ~/.claude/CLAUDE.md and every project CLAUDE.md, checks that each file, folder, command and hook named still exists, and lists the lines that point at nothing — could:bmuz-1.0 · sprint 67
+- ✅ F239 🔧 CLAUDE.md checked against reality — (2026-12-01, Berlin playbook: Shoja, Hric) /checkup reads ~/.claude/CLAUDE.md and every project CLAUDE.md, checks that each file, folder, command and hook named still exists, and lists the lines that point at nothing — could:bmuz-1.0 · sprint 67
 ```mermaid
 flowchart LR
   F211[✅ F211 Engine core] --> F212[✅ F212 Plugin on the PC]
@@ -708,8 +708,8 @@ flowchart LR
   F218 --> F227[⏳ F227 Design pipeline]
   F216 --> F237[⏳ F237 Tests before the build]
   F236 --> F237
-  F238[🔨 F238 Safety backstops]
-  F239[🔨 F239 CLAUDE.md vs reality]
+  F238[✅ F238 Safety backstops]
+  F239[✅ F239 CLAUDE.md vs reality]
   F224 --> F240[⏳ F240 BMUZ on the laptop]
 ```
 
