@@ -1,5 +1,5 @@
 # Sprint 67 — The BMUZ engine, made real and installed on both machines
-Started 2026-11-08 · Milestone BMUZ 1.0 — The rebuild · Features: F211, F212 (in this order); pulled in: F213, F217, F218, F228, F225, F231, F232, F227, F215, F216, F219, F230, F229, F226, F233, F234, F235, F236, F238, F239
+Started 2026-11-08 · Milestone BMUZ 1.0 — The rebuild · Features: F211, F212 (in this order); pulled in: F213, F217, F218, F228, F225, F231, F232, F227, F215, F216, F219, F230, F229, F226, F233, F234, F235, F236, F238, F239, F237
 
 ## F211 🧱 BMUZ engine core
 Done when: in a test project the engine runs a pipeline end to end with the status band, gates, journal, watchdog and retries — and the 7 live must-fixes hold, including an overnight background run that never stops to wait.
@@ -549,4 +549,14 @@ Notes (F239 — CLAUDE.md checked against reality, f239-builder 2026-12-01):
 - Task 4, the PC run (2026-12-01): 7 CLAUDE.md files, 108 pointers, 3 point to nothing — all in games/goops/CLAUDE.md, nothing broken in ~/.claude/CLAUDE.md:
   - line 10 `hooks/useGameEngine.ts`, line 10 `components/GameBoard.tsx`, line 11 `core/events.ts` — the "v1 lessons" name v1 files that are only on branch `archive/goops-v1` now (checked: `git ls-tree archive/goops-v1` has hooks/useGameEngine.ts, components/GameBoard.tsx, core/events/EventBus.ts — a folder, not core/events.ts). The folder holds the rebuilt game (src/engine, src/game…), so line 6 "the code in this folder is still v1" looks stale too (not a pointer, so not flagged). Proposed fix for Muzzy's OK: say "on branch archive/goops-v1" before the two lessons and `core/events/`, or cut the lessons if the TDD has replaced them; reword line 6.
   - Not fixed (no CLAUDE.md edits in F239).
+
+## F237 🔧 Tests written before the build (pulled in 2026-12-01, Muzzy: "/develop" — built on its own bmuz branch `dev/f237-tests-first` in a worktree, so the plugin's checkout (dev/bmuz-1-0, what his F236 — BMUZ hands back with a card live look reads) doesn't change; merged into dev/bmuz-1-0 only after F236 is approved)
+Done when: in the Develop pipeline's build flow, a fresh helper that sees only the feature brief and the rulebook writes the feature's tests first; the engine runs them and records in the journal that they fail; the builder then builds, and the engine's proof refuses if the builder changed those test files; a feature with no rules to test (look/feel only) skips the step and says so.
+Why: today one builder writes the code and its own tests, and nothing checks a test ever failed (2026-12-01 helper read: build-flow.js:47, 88-92; red-run only as guidance in skills/develop/SKILL.md:63). A test the builder didn't write can't be bent to fit the code (Berlin playbook: Sogl, Bodrov, Zilberfeld, Diamantopoulos/Theodorou).
+- [ ] 🤖 1. Research, cited: how the playbook's speakers do test-first with a separate writer (sources from the playbook doc's links, read with curl), plus what red must look like (a failing assertion vs. an import error of code not written yet) — notes in this section
+- [ ] 🤖 2. build-flow gets a "tests" mode: a fresh helper with the brief + rulebook (read-only on the code, never the builder's work) writes failing tests for each rule in the brief; its files are listed for the engine — ~/Documents/dev/bmuz/plugin/workflows/build-flow.js
+- [ ] 🤖 3. The engine: feature.json runs tests → red run (journal `tests.red`, which tests failed and why) → build; the test fingerprint (sprint.mjs:349) also locks the tests step's files, and prove (sprint.mjs:454) refuses a build that changed them; a brief with no rules skips with a `tests.skipped` line — ~/Documents/dev/bmuz/plugin/scripts/sprint.mjs, pipelines/feature.json
+- [ ] 🤖 4. The builder's and reviewer's briefs say the locked tests are the spec (the builder may add tests, never change locked ones); the reviewer flags a locked test that passes for the wrong reason
+- [ ] 🤖 5. Tests red first (node + plugin) for 2–4; check:pipelines; one headless garden run through tests → red → build → prove (haiku)
+Check: check:pipelines + node + plugin green · the headless run's journal shows tests.red before the build and a proof that refuses a changed locked test · merged into dev/bmuz-1-0 only after F236 — BMUZ hands back with a card is approved (Muzzy's F216 — Develop pipeline live look then sees it).
 
