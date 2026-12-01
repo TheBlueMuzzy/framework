@@ -1,5 +1,5 @@
 # Sprint 67 — The BMUZ engine, made real and installed on both machines
-Started 2026-11-08 · Milestone BMUZ 1.0 — The rebuild · Features: F211, F212 (in this order); pulled in: F213, F217, F218, F228, F225, F231, F232, F227, F215, F216, F219, F230, F229, F226, F233, F234, F235, F236
+Started 2026-11-08 · Milestone BMUZ 1.0 — The rebuild · Features: F211, F212 (in this order); pulled in: F213, F217, F218, F228, F225, F231, F232, F227, F215, F216, F219, F230, F229, F226, F233, F234, F235, F236, F238, F239
 
 ## F211 🧱 BMUZ engine core
 Done when: in a test project the engine runs a pipeline end to end with the status band, gates, journal, watchdog and retries — and the 7 live must-fixes hold, including an overnight background run that never stops to wait.
@@ -13,12 +13,12 @@ Done when: in a test project the engine runs a pipeline end to end with the stat
 - [x] 🙋 7. Live re-check with Claude, one step at a time (~10 min) — passed 2026-11-09 after 4 fixes (0278a69, 2e3ed08, e51b984)
 Check: claude plugin test + node tests green · headless runs for checks 1, 3, 6, 8, 9, 12, 13 · background run for 15 never waits · Muzzy's live re-check of band, gate, kill-at-gate, watchdog, plan mode.
 
-## F212 🧱 BMUZ plugin on both machines
-Done when: the BMUZ plugin is installed from BMUZ's own repo (not --plugin-dir) on the PC and the laptop, and a fresh test project shows the engine's band on both.
+## F212 🧱 BMUZ plugin on the PC ✅ (split 2026-12-01, Muzzy "1 yes": task 4 moved to F240 — BMUZ on the laptop)
+Done when: the BMUZ plugin is installed from BMUZ's own repo (not --plugin-dir) on the PC, and a fresh test project shows the engine's band.
 - [x] 🤖 1. BMUZ's own plugin marketplace in its repo — .planning/research/bmuz-vision/proof/.claude-plugin
 - [x] 🙋 2. PC: paste the one install line Claude gives (Claude may not change its own settings)
 - [x] 🤖 3. The installed copy loads in a fresh project (the skipped L6 check) — .planning/research/bmuz-vision/proof-results.md
-- [ ] 🙋 4. Laptop: pull, then the same install line
+- [~] 🙋 4. Laptop: pull, then the same install line → moved to F240 — BMUZ on the laptop (2026-12-01)
 - [x] 🤖 5. Pin the Claude Code version; plugin tests added to the update routine — ~/.claude/config/bmuz/HOOKS.md
 Check: `claude plugin list` shows bmuz on both machines · a fresh project shows the band on both · plugin tests run in the update routine.
 
@@ -487,3 +487,23 @@ Ask Muzzy:
 - F236 — BMUZ hands back with a card: approved words changed (task 2/3): "Did {sketch} answer the question?" — its first option was "Yes, keep what it showed — paste your values if you have them" (that's what made BMUZ wait with "Type your answer below."); now "Yes, keep what it showed — it goes into the design", since the values are asked first, at "Played it?". And the ready line "**{name}** is ready: {link}" is gone: its link is the card's Try it, the page opened for you. OK?
 - F236 — BMUZ hands back with a card: line marked "added" (task 4, Scope's chart): its "It's drawn on your project page too, as a real chart: {link}." moved out of the box into the card above it: "**Try it:** the chart, drawn on your project page: {link} (open in your browser now)"; the box keeps "Effort is my estimate from research; impact is yours to correct. Anything in the wrong box?" — keep these words?
 - F236 — BMUZ hands back with a card: Look & Sound (task 4): the approved "From your references, here are {n} look sketches, side by side at real phone size: {link}." is now the card above "Which look is closest?": "**Done:** From your references, here are {n} look sketches, side by side at real phone size:" · "**Try it:** {the look sketches' link} (open in your browser now)" — the same words, split in two. OK?
+
+## F238 🔧 Safety backstops (pulled in 2026-12-01, Muzzy "2 yes" — from the Berlin summit playbook; touches ~/.claude hooks only, never the bmuz code his F236 — BMUZ hands back with a card run reads)
+Done when: Claude can't read a .env or key file (Read tool or shell), can't recursively delete a folder outside the project it's in, and the always-allowed `git reset:*` / `git push:*` lines are gone — each refusal says what and why in plain words, with tests.
+Why: the git guard (GG1 — reset --hard, GG2 — force push, GG6 — commit secrets) leaves reading secrets and wide deletes open; settings.local.json always allows `Bash(git reset:*)` and `Bash(git push:*)` (2026-12-01 helper read). Playbook: Ostrovsky, Pistunovich, Kitze ("persuasive language is no substitute for control").
+- [ ] 🤖 1. Research, cited: Claude Code's permission deny syntax for Read and Bash, whether PreToolUse hooks run on always-allowed commands, and how a Read hook sees the path — notes in this section
+- [ ] 🤖 2. GE rule "secrets.no-read": refuses Read / cat / type / Get-Content / Select-String of the NEVER_COMMIT secret files (lib.mjs; .env.example and friends stay readable) — ~/.claude/config/bmuz/hooks/rules/guard-edits/
+- [ ] 🤖 3. GE rule "delete.outside-project": refuses rm -r / rm -rf / Remove-Item -Recurse / rmdir /s on a path outside the current project folder or the scratchpad, and on the project folder itself — ~/.claude/config/bmuz/hooks/rules/guard-edits/
+- [ ] 🤖 4. Tests red first in test-hooks.mjs for 2–3 (refused and allowed cases, PowerShell and bash spellings), HOOKS.md regenerated, one real headless try per rule (HOOKS.md's new-hook rule)
+- [ ] 🙋 5. Paste the settings lines Claude gives (Claude may not change its own settings): guard-edits' matcher gets Read, a deny list for the secret files, and the two allow lines removed from settings.local.json
+Check: test-hooks green · a headless session refused on reading .env and on deleting outside the project · `claude` config shows the deny rules after task 5.
+
+## F239 🔧 CLAUDE.md checked against reality (pulled in 2026-12-01, Muzzy "2 yes" — from the Berlin summit playbook; ~/.claude only)
+Done when: /checkup lists every line of ~/.claude/CLAUDE.md and each project's CLAUDE.md that names a file, folder, script, hook or command that doesn't exist, in plain words — and changes nothing without Muzzy's OK.
+Why: nothing checks CLAUDE.md's pointers today (2026-12-01 helper read: the checkup skill doesn't look at CLAUDE.md); a wrong line costs a long detour every time it's followed (playbook: Shoja, Hric).
+- [ ] 🤖 1. A script that reads the CLAUDE.md files, picks out the paths, `config/…` / `references/…` names, hook names and /commands, and checks each exists (~ and dev/ resolved per machine) — ~/.claude/config/bmuz/scripts/claude-md-check.mjs
+- [ ] 🤖 2. Tests red first (a made-up CLAUDE.md with good and broken pointers) — in test-scripts.mjs
+- [ ] 🤖 3. /checkup runs it and reports the broken lines in its card, each with a proposed fix — ~/.claude/skills/checkup/SKILL.md
+- [ ] 🤖 4. Run it on this PC and put the findings in this section's Notes (no fixes yet)
+Check: test-scripts green · a run on the PC lists its findings.
+
