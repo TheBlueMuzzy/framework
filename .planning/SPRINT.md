@@ -519,7 +519,7 @@ Why: nothing checks CLAUDE.md's pointers today (2026-12-01 helper read: the chec
 - [x] 🤖 1. A script that reads the CLAUDE.md files, picks out the paths, `config/…` / `references/…` names, hook names and /commands, and checks each exists (~ and dev/ resolved per machine) — ~/.claude/config/bmuz/scripts/claude-md-check.mjs
 - [x] 🤖 2. Tests red first (a made-up CLAUDE.md with good and broken pointers) — in test-scripts.mjs
 - [x] 🤖 3. /checkup runs it and reports the broken lines in its card, each with a proposed fix — ~/.claude/skills/checkup/SKILL.md
-- [ ] 🤖 4. Run it on this PC and put the findings in this section's Notes (no fixes yet)
+- [x] 🤖 4. Run it on this PC and put the findings in this section's Notes (no fixes yet)
 Check: test-scripts green · a run on the PC lists its findings.
 
 Notes (F239 — CLAUDE.md checked against reality, f239-builder 2026-12-01):
@@ -527,4 +527,7 @@ Notes (F239 — CLAUDE.md checked against reality, f239-builder 2026-12-01):
 - What counts as a pointer: backticked paths (a `/`, a file ending, or a dotfile), `~/…` / `C:\…` / `config/…` / `references/…` / `templates/…` / `dev/…` in plain words too, hook names inside a mark's brackets (`① (guard-git, live-push)`) and the rule ID after one (`handoff-check HC11` → rules/handoff-check/HC11.*.mjs), and /commands (a skill folder, an installed plugin's skill or command, or a short built-in list). Code blocks and `<placeholder>` paths are skipped; ~ = this machine's home folder, never a hardcoded user name.
 - Surprise: the first PC run said 7 broken; 4 were the script misreading prose, fixed in the script with a test each — a bare name in the folder named earlier on the line (`…\PC-Help\` — read `PC-STATUS.md`), GSD's `phases/` (it lives in `.planning/phases/`), and "the /command route" (a word, not a command). A capital first part (`Unlit/Transparent`, a Unity shader) and a backticked word after "branch" (`archive/goops-v1`) are not folders either.
 - Task 3: /checkup step 1 runs the script after checkup.sh ①; step 2 has a "CLAUDE.md pointers" bullet (where did it go → one fix per line; a misread → fix the script and its test, not the CLAUDE.md; no CLAUDE.md edit without Muzzy's OK ③); the card has a `CLAUDE.md:` line. rule-kind --all lists none of the new lines as unmarked.
+- Task 4, the PC run (2026-12-01): 7 CLAUDE.md files, 108 pointers, 3 point to nothing — all in games/goops/CLAUDE.md, nothing broken in ~/.claude/CLAUDE.md:
+  - line 10 `hooks/useGameEngine.ts`, line 10 `components/GameBoard.tsx`, line 11 `core/events.ts` — the "v1 lessons" name v1 files that are only on branch `archive/goops-v1` now (checked: `git ls-tree archive/goops-v1` has hooks/useGameEngine.ts, components/GameBoard.tsx, core/events/EventBus.ts — a folder, not core/events.ts). The folder holds the rebuilt game (src/engine, src/game…), so line 7 "the code in this folder is still v1" looks stale too (not a pointer, so not flagged). Proposed fix for Muzzy's OK: say "on branch archive/goops-v1" before the two lessons and `core/events/`, or cut the lessons if the TDD has replaced them; reword line 7.
+  - Not fixed (no CLAUDE.md edits in F239).
 
