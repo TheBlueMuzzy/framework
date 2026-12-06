@@ -1,6 +1,8 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
+2026-12-06 (after /clear) — **F241 checked by main:** 9f29f0e makes the core loop a part the order step may place anywhere (finished game → rulebook first) and lists feel sketches before the loop is played: not Muzzy's 12-06 decision. Folded into SPRINT F241 task 13; builder helper f241-core-first-builder works in .scratch/bmuz-f241 (core loop opens Design, built in; variation sketches after, from what playing showed). If cleared: judge it from its commits after 9f29f0e + its Notes bullet in SPRINT F241, re-run check:pipelines / test:node / test:plugin in the worktree, then review, merge, F242, F243.
+
 2026-12-06 — **Next after /clear (Muzzy OK'd both):** (1) check F241 first: its 9f29f0e already makes Design open with a core-loop proto ("one playable page from the real art… one core sketch per list"), which is exactly what Muzzy decided 2026-12-06 ("1. yes open design": the core-loop proto opens Design, one-question variation sketches come AFTER it, from what playing the loop shows: "get it to the table fast!"). Confirm F241 does that as a built-in first step (not a pick), then review + merge F241. (2) Build F242 (the record checks itself on every change, absorbs the gap walk) and F243 (hand-built sketches join the engine), each with tests, in bmuz on a work branch. Evidence: Sirius Smugglers `.planning/STATE.md` + GDD Decisions 2026-12-06.
 
 ### Before (2026-12-05)
