@@ -652,11 +652,9 @@ Goal (Muzzy 2026-11-08: "games are on hold until you can discover, define, devel
 - ✅ F217 🔧 Discover pipeline — the idea talk plus a research flow with checked sources — must:bmuz-1.0 · needs: F213 · sprint 67
 - 🔨 F218 🔧 Define pipeline — makes the blocks from Discover's material: the one-page concept (GDD Part 1 — story, feelings, pillars, core verbs, scope per release, risks), a concept check, lock → Design (changed 2026-11-09: the TDD, feature map and plan-check moved to F227 — Design pipeline) — must:bmuz-1.0 · needs: F217 · sprint 67
 - 🔨 F219 🔧 Deliver pipeline — (2026-11-10: Deliver and Release are separate stages again, Muzzy) the finished product made ready to hand over: final checks, polish, versions, a build per platform, security scans and review, store submission — must:bmuz-1.0 · needs: F216
-- ⏳ F220 🔧 Milestone review pipeline — a retro flow that turns lessons into proposals Muzzy approves — must:bmuz-1.0 · needs: F216
 - 🟢 F221 🔧 First setup — tools and accounts detected and walked through, at install or as a sidequest — must:bmuz-1.0 · needs: F212
-- ⏳ F222 🧱 BMUZ for anyone — Muzzy's paths, accounts and machines into a profile; style rules sorted everyone / just me — must:bmuz-1.0 · needs: F221
 - ⏳ F223 🔧 Hook diet — keep the safety hooks, retire the rest as pipelines take over — must:bmuz-1.0 · needs: F214, F215, F216, F219
-- ⏳ F224 🔧 Journey tests — journeys J1–J8 as scripted runs before every BMUZ update; the finish line — must:bmuz-1.0 · needs: F223, F222
+- ⏳ F224 🔧 Journey tests — journeys J1–J8 as scripted runs before every BMUZ update; the finish line — must:bmuz-1.0 · needs: F223
 - 🔨 F225 🔧 Where are you starting? — (was "Start from what you have"; widened 2026-11-09 after Muzzy's F218 live look: "thick and cludgey for someone of my experience") one short self-selecting opening (what you have · what you want from this pass) puts the designer in at ANY stage of the same pipeline — even a full idea back through Discover; the engine reads what they share and sets the real entry point even if their label is off; existing notes, rulebooks or a GDD go through an intake that fills the Discover shelves (each piece of material sourced) and lists the gaps; steps their material already answers are one-tap "keep"; every stage opens with a SHORT paragraph (which stage, its goal, what you'll do); "I don't know where to start" = Discover's spark (the experience question is the seed); never different behaviour by experience level; first real test: the Escape Pod Scramble remake — must:bmuz-1.0 · needs: F217, F218 · sprint 67
 - ✅ F226 🔧 Six stages, one meaning each — (2026-11-10, Muzzy: "Ideate > Define > Design > Develop > Deliver > Release with research being callable anywhere"; research/bmuz-vision/stages.md) the names, commands and meanings in every daily skill, doc, hook and the planner: /discover → /ideate, a /design and a /release, /deliver kept; a Design and an Ideate state + colour in the planner; STATE Stage values listed; the daily skills route a new project to the F225 opening; "Double Diamond stage N" headings out; the full list of places: research/bmuz-vision/stage-audit-2026-11-09.md (written for five stages: /deliver now stays) + from F227 — Design pipeline (2026-11-11): the /design command and skill; define's design.md + build-plan.md move to it; the GDD template split; /roadmap, /sprint, /tdd, /proto, PROJECT-FILES and MODULE-CONTRACTS point at Design; GG13's build-plan commit check fixed — must:bmuz-1.0 · needs: F217 · sprint 67
 - 🔨 F227 🔧 Design pipeline — assembles the blocks in whatever way feels right (cutting some, tweaking others): GDD Part 2 (rules, systems, numbers via proto sims, sketches and paper playtests that settle the concept's risks and lead/backup choices, look and sound), then the build plan that closes Design — the TDD, the feature map, and the plan-check flow (GDD, TDD and feature map checked against each other; moved from R8, define-research.md §3). Also from the 2026-11-09 audit: a /design command and skill; today's define stages/design.md + build-plan.md move here and leave /define; the GDD template split into Part 1 (concept, Define) and Part 2 (design); /roadmap, /sprint, /tdd, /proto, PROJECT-FILES and MODULE-CONTRACTS point at Design for the TDD and feature map; GG13's build-plan commit check fixed (it never matched the skills' own commit names — broken before 2026-11-09). (2026-11-11 scope call: F227 is the engine's Design pipeline; the daily-skill parts — the /design command and skill, define's design.md + build-plan.md moving, the GDD template split, the pointers, GG13 — moved into F226 — Six stages, one meaning each) — must:bmuz-1.0 · needs: F218
@@ -685,15 +683,12 @@ flowchart LR
   F213 --> F217[✅ F217 Discover pipeline]
   F217 --> F218[🔨 F218 Define pipeline]
   F216 --> F219[🔨 F219 Deliver pipeline]
-  F216 --> F220[⏳ F220 Milestone review]
   F212 --> F221[🟢 F221 First setup]
-  F221 --> F222[⏳ F222 BMUZ for anyone]
   F214 --> F223[⏳ F223 Hook diet]
   F215 --> F223
   F216 --> F223
   F219 --> F223
   F223 --> F224[⏳ F224 Journey tests]
-  F222 --> F224
   F217 --> F225[🔨 F225 Where are you starting?]
   F218 --> F225
   F217 --> F226[✅ F226 Six stages]
@@ -715,6 +710,8 @@ flowchart LR
 ```
 
 ## Later
+- 💤 F220 🔧 Milestone review pipeline — a retro flow that turns lessons into proposals Muzzy approves (moved to Later 2026-12-05, Muzzy: "yes, that makes sense" — doesn't block making games) — should · needs: F216
+- 💤 F222 🧱 BMUZ for anyone — Muzzy's paths, accounts and machines into a profile; style rules sorted everyone / just me (moved to Later 2026-12-05, Muzzy: "yes, that makes sense" — doesn't block making games) — should · needs: F221
 - 💤 F57 🔧 3D picker — click a 3D thing in the game to tune it (raycast + 3D outline, same Select tab) — could · needs: F55 · when a 3D game needs it
 - 💤 F105 🧱 Crash reports, round 2 — reports kept while offline across sessions, a private web page (mark fixed, "came back" flags), freeze / long-stall signals, the rate-limit binding — could · needs: F89
 - 💤 F106 🧱 Crash reports, round 3 — charts over time (Analytics Engine), a player "report a bug" button, native crashes from app-store / desktop builds — could · needs: F105
