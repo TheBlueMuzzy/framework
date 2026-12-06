@@ -1,7 +1,7 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-06 13:09 — **F242 merged** (bmuz ec41d2b on dev/bmuz-1-0, pushed; live in the installed plugin): every write to the GDD queues its chapters' Open Questions and Fixed lines; BMUZ holds until Claude rules each by id (answered / open / moot · true / conflict); conflicts reach Muzzy as numbered questions quoting both sides; Design and Define open with the whole-GDD table, and a stage resumed without one (Sirius) gets it once. Fresh review's 12 findings all fixed. Left on F242: 🙋 task 6 live look (with F243). **Next: F243** (work done off the engine joins it) on a new bmuz branch in a .scratch worktree, then Muzzy's Sirius live run (F241 task 14 + F242 task 6). Also still open: the approved script page lags script.md; B011.
+2026-12-06 15:35 — **F243 built + review-fixed, NOT merged** (bmuz dev/f243-joins-engine d346050, worktree .scratch/bmuz-f243): main re-ran node 471/0 fail, plugin 262 + B012's 1 known fail, check:pipelines ✔. Fresh review's 10 findings fixed red-first (SPRINT F243 Notes). The merge + push to the PUBLIC bmuz repo was refused by the safety check (sensitive information leakage): the F243 fixtures still carry Sirius-derived names/questions (Sirius's repo is private), and F242 already pushed tests/fixtures/sirius-gdd.md. **Waiting on Muzzy:** take Sirius content out of the bmuz fixtures (my pick: swap in a made-up game) before any merge/push, or his OK to publish it. Then merge, Muzzy's Sirius live run (F241 task 14 + F242 task 6 + F243 task 6).
 
 Evidence for F242/F243: Sirius Smugglers .planning/STATE.md + GDD Decisions 2026-12-06; ROADMAP F242/F243 lines. Overnight also: plan files slimmed (notes in archive/sprints/sprint-67-notes.md) + guard PL33. Earlier notes: archive/log.md.
 
@@ -10,7 +10,7 @@ Reviewed through: F242 — The record checks itself on every change (2026-12-06)
 
 ## Where we are
 Stage: develop   Milestone: BMUZ 1.0 — The rebuild   Sprint: 67
-Doing: F243 — Work done off the engine joins it — next (F242 merged, its live look waits on F243)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.15.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
+Doing: F243 — Work done off the engine joins it — built, merge waits on Muzzy (Sirius content in the public bmuz fixtures)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.15.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
 Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framework (public since 2026-10-23), tag v0.43.0
 
 ## Key facts
