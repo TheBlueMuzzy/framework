@@ -1,16 +1,16 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-06 11:45 — **F241 merged** (bmuz cd556cb on dev/bmuz-1-0, pushed; live in the installed plugin): the core loop opens Design for every game, then the order of work, then Variation Sketches; Muzzy approved the wording (a)-(d). Left: 🙋 14 Sirius live run (waits on F243 so the hand-built C01 counts); the approved script page (research/bmuz-vision/bmuz-design-doc.html) lags script.md (node test fails since before the merge); B011 (players step can skip GDD ch.5). **Next: F242** (the record checks itself on every change) on a new bmuz branch, then F243.
+2026-12-06 13:09 — **F242 merged** (bmuz ec41d2b on dev/bmuz-1-0, pushed; live in the installed plugin): every write to the GDD queues its chapters' Open Questions and Fixed lines; BMUZ holds until Claude rules each by id (answered / open / moot · true / conflict); conflicts reach Muzzy as numbered questions quoting both sides; Design and Define open with the whole-GDD table, and a stage resumed without one (Sirius) gets it once. Fresh review's 12 findings all fixed. Left on F242: 🙋 task 6 live look (with F243). **Next: F243** (work done off the engine joins it) on a new bmuz branch in a .scratch worktree, then Muzzy's Sirius live run (F241 task 14 + F242 task 6). Also still open: the approved script page lags script.md; B011.
 
 Evidence for F242/F243: Sirius Smugglers .planning/STATE.md + GDD Decisions 2026-12-06; ROADMAP F242/F243 lines. Overnight also: plan files slimmed (notes in archive/sprints/sprint-67-notes.md) + guard PL33. Earlier notes: archive/log.md.
 
 
-Reviewed through: F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
+Reviewed through: F242 — The record checks itself on every change (2026-12-06): fresh read-only reviewer read cd556cb..8d195ee → 12 findings (1 high, the record turn could not read — checked by main in engine.js judgeTool), all fixed red-first in 98df96b + c069d7f, re-run by main (node 450/0 fail, plugin 245/245) · F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
 
 ## Where we are
 Stage: develop   Milestone: BMUZ 1.0 — The rebuild   Sprint: 67
-Doing: F241 — Send to Claude — building on dev/f241-send-to-claude (F237 + B003 wait to merge after F236 — BMUZ hands back with a card is approved)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.15.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
+Doing: F243 — Work done off the engine joins it — next (F242 merged, its live look waits on F243)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.15.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
 Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framework (public since 2026-10-23), tag v0.43.0
 
 ## Key facts
@@ -39,6 +39,7 @@ Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framewo
 - Dev Kit: `devkit/` — `npm test`; install with `node devkit/scripts/install-devkit.mjs <game>` (--dry-run first on updates). Game-side check: `npm run check:devkit`.
 
 ## Log
+- 2026-12-06 — BMUZ now checks the design doc every time something is added to it: questions already answered get closed (even when answered in other words), and rules that clash with new art or rules come to you as a numbered question quoting both sides. Design opens with one table of everything still open.
 - 2026-12-05 — Send to Claude works in your Sirius Smugglers run (values and notes reach the chat). Your look also showed Design runs one fixed order for every game: next, Design plans its order per game (core loop before feel sketches for a finished board game) and handles a rejected sketch by talking it through and rebuilding. A new guard stops helpers taking each other's stashed work.
 - 2026-12-01 — Two new safety guards: Claude can't read your secret files (.env, keys, logins) or delete folders outside the project it's in. /checkup now lists CLAUDE.md lines that point at files that no longer exist. Planned from your Berlin summit playbook: tests written before the build.
 - 2026-11-14 — BMUZ fixes from your Sirius Smugglers look: "lock it" locks, BMUZ's own bugs go on its own list, each question asked once with an example above the box, bullets not semicolons, page links open, the scope chart is a real chart, cuts said in passing are written down, a stuck script retries at once.
@@ -48,4 +49,3 @@ Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framewo
 - 2026-11-09 — Overnight: BMUZ's discover run built from real Double Diamond research — it frames your goal, checks your hopes, fears and beliefs, researches through four lenses with every link checked, and ends with one card. Waiting on your live look.
 - 2026-11-09 — The BMUZ engine now writes the hand-off card itself: same shape every time, one numbered question list, answers by number remembered so nothing is asked twice, and the card is the last thing on screen.
 - 2026-11-09 — BMUZ engine passed Muzzy's live check: labelled messages, Approve never pre-picked, a closed window caught as a crash, the band (yellow / green / red), the watchdog restarting a frozen step, and plan mode handing in its plan. Four rough edges he found were fixed the same night.
-- 2026-11-08 — BMUZ engine built in its own repo (dev/bmuz): pipeline files are checked, the engine keeps a log it can rebuild from, offers an undo list and a retry for stuck steps, overnight runs never stop to ask, and Approve is never the pre-selected button. 13 of 14 real-session checks pass; the last needs Muzzy to trust the test folder, then the live re-check.
