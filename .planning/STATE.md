@@ -1,9 +1,9 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-06 11:20 — **F241 core-first: built + reviewed, not merged.** Builder f241-core-first-builder, worktree .scratch/bmuz-f241 (dev/f241-send-to-claude): core loop opens Design for every game, order after it, variation sketches after the loop is kept (74176a0..dd38580). Fresh reviewer: 7 findings (1 high: empty variation list rebuilt the kept core page) all fixed in dd38580, main checked the high fix + node 413/0/3. Open: plugin 228/1 (pre-existing on dev/bmuz-1-0 too: stray $.fs.write rejection; builder has a fix, not yet committed) + headless re-runs on dd38580 unreported. Next: those, merge into dev/bmuz-1-0, Muzzy answers Ask Muzzy (a)-(d) in SPRINT F241 Notes (core-loop wording), then F242, F243.
+2026-12-06 11:45 — **F241 merged** (bmuz cd556cb on dev/bmuz-1-0, pushed; live in the installed plugin): the core loop opens Design for every game, then the order of work, then Variation Sketches; Muzzy approved the wording (a)-(d). Left: 🙋 14 Sirius live run (waits on F243 so the hand-built C01 counts); the approved script page (research/bmuz-vision/bmuz-design-doc.html) lags script.md (node test fails since before the merge); B011 (players step can skip GDD ch.5). **Next: F242** (the record checks itself on every change) on a new bmuz branch, then F243.
 
-Muzzy OK'd 2026-12-06: F242 (the record checks itself on every change, absorbs the gap walk) then F243 (hand-built sketches join the engine), each with tests, on a bmuz work branch. Evidence: Sirius Smugglers .planning/STATE.md + GDD Decisions 2026-12-06. Overnight also: plan files slimmed (notes in archive/sprints/sprint-67-notes.md) + guard PL33. Earlier notes: archive/log.md.
+Evidence for F242/F243: Sirius Smugglers .planning/STATE.md + GDD Decisions 2026-12-06; ROADMAP F242/F243 lines. Overnight also: plan files slimmed (notes in archive/sprints/sprint-67-notes.md) + guard PL33. Earlier notes: archive/log.md.
 
 
 Reviewed through: F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
