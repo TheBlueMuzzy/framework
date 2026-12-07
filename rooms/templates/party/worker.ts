@@ -14,6 +14,7 @@
 import { Server, routePartykitRequest } from 'partyserver'
 import type { Connection } from 'partyserver'
 import { healthResponse } from '../src/rooms/server/health'
+import { limitRooms } from '../src/rooms/server/addressLimit'
 import { LiveConnections } from '../src/rooms/server/liveConnections'
 import GameServer from './server'
 
@@ -104,6 +105,9 @@ export default {
     // /health: "the server is up" for live-check.mjs — no room opened
     const health = healthResponse(request)
     if (health) return health
+    // one address knocking too often (a script making room after room) is refused here — wrangler.json "ratelimits"
+    const limited = await limitRooms(request, env)
+    if (limited) return limited
     return (await routePartykitRequest(request, env)) ?? new Response('Not found', { status: 404 })
   },
 }

@@ -129,6 +129,30 @@ describe('install-rooms', () => {
     expect(missing()).not.toMatch(/answer \/health/)
   })
 
+  it('an older worker or wrangler.json without the limit per address is told to add both; a fresh install has them (0.16.0)', () => {
+    const missing = () => wiringSteps(game).filter((w) => !w.done).map((w) => w.step).join('\n')
+    expect(missing()).not.toMatch(/limit per address/) // no worker yet → nothing to say
+    write(join(game, 'party/worker.ts'), 'healthResponse(request) saveRoom: x.restore() onAlarm()')
+    write(join(game, 'wrangler.json'), JSON.stringify({ name: 'my-game', dev: { port: 1999 } }))
+    expect(missing()).toMatch(/party\/worker\.ts: a limit per address/)
+    expect(missing()).toMatch(/"name": "ROOMS_LIMIT", "namespace_id": "\d+"/)
+    write(join(game, 'party/worker.ts'), 'healthResponse(request) saveRoom: x.restore() onAlarm() limitRooms(request, env)')
+    expect(missing()).toMatch(/wrangler\.json: .*ROOMS_LIMIT/) // the worker asks, but the setting isn't there yet
+    rmSync(join(game, 'party/worker.ts'))
+    rmSync(join(game, 'wrangler.json'))
+    installRooms(game, { log: quiet })
+    expect(missing()).not.toMatch(/limit per address|ROOMS_LIMIT/)
+  })
+
+  it('each game gets its own limit counter number, the same one every time', () => {
+    const limit = wranglerConfig(game).ratelimits[0]
+    expect(limit).toMatchObject({ name: 'ROOMS_LIMIT', simple: { limit: 30, period: 60 } })
+    expect(limit.namespace_id).toMatch(/^[1-9]\d{8}$/)
+    expect(wranglerConfig(game).ratelimits[0].namespace_id).toBe(limit.namespace_id)
+    write(join(game, 'package.json'), JSON.stringify({ name: 'another-game' }))
+    expect(wranglerConfig(game).ratelimits[0].namespace_id).not.toBe(limit.namespace_id)
+  })
+
   it('an older worker that keeps nothing is told how to keep a match in storage; the template does it (0.10.0)', () => {
     const missing = () => wiringSteps(game).filter((w) => !w.done).map((w) => w.step).join('\n')
     write(join(game, 'party/worker.ts'), 'onStart() { this.room = new GameServer({ id: this.name }) } healthResponse(request)')

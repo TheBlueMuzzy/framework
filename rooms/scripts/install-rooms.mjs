@@ -68,6 +68,19 @@ function gameName(gameDir) {
 
 // PartyServer on Muzzy's own Cloudflare (Glyphtender's proven setup): one room = one Durable Object of class "Main"
 // (SQLite-backed: the free plan's kind) → /parties/main/<code>, PartySocket's default address.
+// 0.16.0: the front door's limit per address (kit/server/addressLimit.ts). Cloudflare shares a counter between every
+// worker on the account that uses the same namespace_id, so each game gets its own number, made from its name — the
+// same number on every install. Limit + period live here, the one place Cloudflare reads them (period: 10 or 60 s only).
+export const ROOMS_LIMIT = { limit: 30, period: 60 } // tuning-ok: wrangler.json's, not content's — Cloudflare reads only wrangler.json
+export function limitNamespaceId(name, purpose = 'rooms') {
+  let hash = 0x811c9dc5 // FNV-1a: a short stable number from the name
+  for (const ch of `${name}:${purpose}`) { hash ^= ch.codePointAt(0); hash = Math.imul(hash, 0x01000193) >>> 0 }
+  return String(100_000_000 + (hash % 900_000_000))
+}
+export const roomsLimitEntry = (name) => ({ name: 'ROOMS_LIMIT', namespace_id: limitNamespaceId(name), simple: { ...ROOMS_LIMIT } })
+// The entry as one line for a printed step: { "name": "ROOMS_LIMIT", "namespace_id": "…", "simple": { … } }
+const roomsLimitLine = (name) => JSON.stringify(roomsLimitEntry(name), null, 1).split(String.fromCharCode(10)).map((l) => l.trim()).join(' ')
+
 export function wranglerConfig(gameDir) {
   return {
     name: gameName(gameDir),
@@ -75,6 +88,7 @@ export function wranglerConfig(gameDir) {
     compatibility_date: '2026-09-01',
     durable_objects: { bindings: [{ name: 'Main', class_name: 'Main' }] },
     migrations: [{ tag: 'v1', new_sqlite_classes: ['Main'] }],
+    ratelimits: [roomsLimitEntry(gameName(gameDir))],
     observability: { enabled: true },
     dev: { port: PARTY_PORT, ip: '0.0.0.0' },
   }
@@ -217,6 +231,19 @@ export function wiringSteps(gameDir, { justMade = [] } = {}) {
       done: !existsSync(join(gameDir, 'party', 'worker.ts')) || /healthResponse\(/.test(text('party/worker.ts')),
       step: `party/worker.ts: answer /health so live-check can tell the server is up —
        import { healthResponse } from '../src/rooms/server/health'   then first in fetch():   const health = healthResponse(request); if (health) return health`,
+    },
+    {
+      // 0.16.0 (security pass 2026-12-07): one address knocking too often is refused at the front door
+      done: !worker || /limitRooms\(/.test(worker),
+      step: `party/worker.ts: a limit per address, so a script can't make room after room —
+       import { limitRooms } from '../src/rooms/server/addressLimit'   then in fetch(), after /health:
+       const limited = await limitRooms(request, env); if (limited) return limited
+       and in ${wranglerFile ?? 'wrangler.json'}:   "ratelimits": [${roomsLimitLine(gameName(gameDir))}]`,
+    },
+    {
+      // the worker asks for ROOMS_LIMIT, so wrangler.json must define it (else the limit quietly does nothing)
+      done: !worker || !/limitRooms\(/.test(worker) || /ROOMS_LIMIT/.test(text(wranglerFile ?? 'wrangler.json')),
+      step: `${wranglerFile ?? 'wrangler.json'}: add the limit party/worker.ts asks for —   "ratelimits": [${roomsLimitLine(gameName(gameDir))}]`,
     },
     {
       // F100 (0.10.0): a match being played is kept in the room's storage — the template does it, older workers don't
