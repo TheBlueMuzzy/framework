@@ -1,8 +1,9 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-07 · Security pass (plan item 0; Muzzy: "fix it all and make sure those are standards met every time"; Roll Better "just hide the ID"). DONE: secret scanning ON in every public repo; GG6 scans file contents; engine helpers write only their step files (bmuz d7cec67); Roll Better hides the seat key (roll-better 068f3c1, page + server LIVE 2026-12-07, checked: 2 test players see no key); release.mjs + deliver.mjs refuse keys; Security line on every release checklist → ~/.claude/references/security-checks.md. Detail: archive/log.md.
-LEFT of item 0: per-address limits on rooms + /words/submit (M); Roll Better dice trusted from the client (M, only if revived); stale ROADMAP Ideas bots/daily-writes line. Then plan items 1–6 (archive/log.md 2026-12-07 ~10:40): 1 a reply that asks back is not an answer + B014 · 2 F242 ext · 3 draft-don't-ask (B015, B013) · 4 sketches start from Muzzy · 5 decisions keep his words · 6 helpers may hand back.
+2026-12-07 13:30 · **Security pass (plan item 0) DONE except one deploy waiting on Muzzy's OK.** Today: secret scanning ON in every public repo; GG6 scans file contents; engine helpers write only their step files (bmuz d7cec67); Roll Better hides the seat key (live, checked); release.mjs + deliver.mjs refuse keys; Security line on every release checklist (~/.claude/references/security-checks.md); **rooms 0.16.0 = a limit per address at the front door** (cfd208e: Cloudflare rate-limit binding, 30 connections/min, README Decisions 2026-12-07) → Glyphtender wired with it + 10 word submissions/min (glyphtender 42c4fa2, D106; proven on wrangler dev). SPRINT "Security pass" section has the evidence.
+WAITING ON MUZZY: `npm run party:deploy` in games/glyphtender (server only; makes the limits live; carries rooms 0.15.0 + 0.16.0 + F103 — Live award safety's server side). Not doing (his call "just hide the ID"): Roll Better dice/message checks unless it's revived.
+NEXT: plan items 1–6 (archive/log.md 2026-12-07 ~10:40): 1 a reply that asks back is not an answer + B014 · 2 F242 — The record checks itself on every change, extension · 3 draft-don't-ask (B015, B013) · 4 sketches start from Muzzy · 5 decisions keep his words · 6 helpers may hand back. They're BMUZ work: bmuz repo, branch dev/bmuz-1-0.
 Known red, not from this: bmuz tests/script.node.test.mjs:53 (script.md behind the Design doc); check:version wants a headless run for Claude Code 2.1.337.
 Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first.
 
@@ -11,7 +12,7 @@ Reviewed through: F242 — The record checks itself on every change (2026-12-06)
 
 ## Where we are
 Stage: develop   Milestone: BMUZ 1.0 — The rebuild   Sprint: 67
-Doing: F243 — Work done off the engine joins it — built, merge waits on Muzzy (Sirius content in the public bmuz fixtures)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.15.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
+Doing: security pass done (deploy waits on Muzzy) → plan items 1–6   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.16.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
 Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framework (public since 2026-10-23), tag v0.43.0
 
 ## Key facts
@@ -40,6 +41,7 @@ Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framewo
 - Dev Kit: `devkit/` — `npm test`; install with `node devkit/scripts/install-devkit.mjs <game>` (--dry-run first on updates). Game-side check: `npm run check:devkit`.
 
 ## Log
+- 2026-12-07 — Rooms 0.16.0: one address can no longer flood a game's room server (30 connections a minute); Glyphtender also caps word submissions (10 a minute). Live once Glyphtender's server is deployed.
 - 2026-12-07 — Security pass, first half: GitHub now blocks pushes holding a key in every public repo; commits and releases are refused if a key is pasted into code or the build; BMUZ helpers that read web pages can only write their own report; Roll Better no longer shows other players your seat key (page live, server deploy is yours). Every release checklist now has a Security line: the 15 checks.
 - 2026-12-06 — BMUZ now checks the design doc every time something is added to it: questions already answered get closed (even when answered in other words), and rules that clash with new art or rules come to you as a numbered question quoting both sides. Design opens with one table of everything still open.
 - 2026-12-05 — Send to Claude works in your Sirius Smugglers run (values and notes reach the chat). Your look also showed Design runs one fixed order for every game: next, Design plans its order per game (core loop before feel sketches for a finished board game) and handles a rejected sketch by talking it through and rebuilding. A new guard stops helpers taking each other's stashed work.
@@ -49,4 +51,3 @@ Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framewo
 - 2026-11-11 — The BMUZ design document: the whole process from idea to release on one page, rewritten from your notes, now with the exact words BMUZ says in Ideate and Define. Design to Release scripts come next.
 - 2026-11-09 — Discover on the BMUZ engine approved after your live look ("it worked really well"): each step now shows you one short line instead of a wall of grey instructions. Next idea noted: tell you which stage you're in and when you're ready for the next.
 - 2026-11-09 — Overnight: BMUZ's discover run built from real Double Diamond research — it frames your goal, checks your hopes, fears and beliefs, researches through four lenses with every link checked, and ends with one card. Waiting on your live look.
-- 2026-11-09 — The BMUZ engine now writes the hand-off card itself: same shape every time, one numbered question list, answers by number remembered so nothing is asked twice, and the card is the last thing on screen.
