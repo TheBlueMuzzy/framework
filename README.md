@@ -44,3 +44,5 @@ leaderboards, replay, any-platform storage and save health (`archive/saves-0.7.0
 `eslint.config.js` + `package.json` here hold the framework's only ESLint setup — the same rules the games use (typescript-eslint, React's hooks rules), minus the hot-reload export rule that doesn't fit library files. Run `npm install` here once. Then `npm run lint` in any module folder lints that module, or `npm run lint` here lints them all. Games ignore their kit copies on purpose, so this is the only place framework code gets linted. (The `lint/` module above is a different thing: the rules a GAME's own code is held to.)
 
 Design notes: `.planning/design/`. Plan: `.planning/ROADMAP.md`.
+
+© 2026 MuzzyMade. All rights reserved — see [LICENSE](LICENSE).
