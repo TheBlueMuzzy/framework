@@ -544,6 +544,8 @@ Reviewed (F243, fresh read-only reviewer 2026-12-06, bmuz ec41d2b..ce3f40e): 7 f
 Done when: one address can't flood rooms or Glyphtender's word submissions, the stale Ideas line is fixed, and every gap from `.scratch/security-2026-12-07/audit.md` is fixed or written down as Muzzy's choice.
 - [x] 🤖 1. Rooms kit 0.16.0: a limit per address at the front door (`kit/server/addressLimit.ts`, template worker, installer + wrangler `ratelimits`) — rooms/
   done 2026-12-07: tests red first (addressLimit 11 · installer 2), then rooms 229/229 + typecheck; framework check:fast 24/24 (starter installs the kit fresh). Cloudflare's rate-limit binding instead of the README's planned counter Durable Object: no storage, no migration (README Decisions 2026-12-07).
-- [ ] 🤖 2. Glyphtender takes rooms 0.16.0 + a tighter limit on /words/submit (10 a minute per address) — games/glyphtender (branch dev/v0-19-maintenance; deploying the server is Muzzy's OK)
-- [ ] 🤖 3. ROADMAP Ideas: the stale "kept matches + bots… daily writes" line → fixed in rooms 0.14.0
+- [x] 🤖 2. Glyphtender takes rooms 0.16.0 + a tighter limit on /words/submit (10 a minute per address) — games/glyphtender (branch dev/v0-19-maintenance; deploying the server is Muzzy's OK)
+  done 2026-12-07 (glyphtender 42c4fa2, TDD D106): ROOMS_LIMIT 30/min + WORDS_LIMIT 10/min; proven on wrangler dev with a faked public address (words 10×200 then 429, another address 200, no address never limited; rooms 30 then 429 across one IPv6 /64, Retry-After 60, /health unaffected); check:fast + online, online4, online-ai, submit-word ALL PASS. NOT deployed: needs `npm run party:deploy` in glyphtender (Muzzy's OK).
+- [x] 🤖 3. ROADMAP Ideas: the stale "kept matches + bots… daily writes" line → fixed in rooms 0.14.0
+  done 2026-12-07: it was already marked done this morning; its "per-address limit still open" now says 0.16.0.
 Not doing (Muzzy 2026-12-07, Roll Better: "just hide the ID"): Roll Better trusting dice from the browser, its missing message limit and `values` check — only if Roll Better comes back (a rooms-kit port fixes all three).
