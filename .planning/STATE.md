@@ -1,10 +1,15 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-07 ~01:50 — Watching Muzzy's Sirius `bmuz go` (Design · Rulebook sections) from a second CLI via Monitor on sirius .bmuz/journal.jsonl; this CLI = BMUZ only, game questions stay in his game CLI. Lessons so far are all in ROADMAP Ideas dated 2026-12-07 (7 lines) + new ⏳ F244 Capsules (research/rule-capsules-2026-12-07.md; Muzzy "1. your pick. Call them capsules") + an F242 extension (corrections reach every copy) + bmuz B013 (engine-filed: "Show me your take" → "Hear Claude's suggestion", ~36 places in plugin/script.md). When he says "fix BMUZ": work that list.
-Working rule (Muzzy 2026-12-06): "only building games through BMUZ. YOU fix bmuz, but you watch my bmuz sessions so that you can see what it says and how I respond so that you have context on what I'm having issue with." Games run on `bmuz go`; BMUZ is built by Claude (/develop + helpers); before a BMUZ fix, read the game's .bmuz/journal.jsonl (engine lines + his replies). Off-engine work in a game → a ROADMAP F2xx or bmuz BUGS entry. Questions on cards: self-contained, options 1.a/1.b with upside then drawbacks (handoff template).
-
-Evidence for F242/F243: Sirius Smugglers .planning/STATE.md + GDD Decisions 2026-12-06; ROADMAP F242/F243 lines. Overnight also: plan files slimmed (notes in archive/sprints/sprint-67-notes.md) + guard PL33. Earlier notes: archive/log.md.
+2026-12-07 ~02:30 — OVERNIGHT PLAN (Muzzy watched-session lessons; he says "go"). Sources: ROADMAP Ideas dated 2026-12-07, F242 ext, bmuz B013/B014 (P1)/B015; evidence = sirius .bmuz/journal.jsonl. Linear on bmuz dev/bmuz-1-0 (F242 on dev/f242-record-check); /develop + helpers, test red first, commit per task, /save per item:
+1. P1 root: a reply that asks back is not an answer (judge answer / correction / question; script fixes WHAT, not words) + B014 box names and shows what it checks.
+2. F242 ext: a replacing decision rewrites every copy; rulebook done-check catches contradictions.
+3. Draft, don't ask: Flow as modules, secrets, names (B015); boxes carry the thing (ref slot); B013 label sweep.
+4. Sketches start from Muzzy; steps read saved how-we-work decisions.
+5. Decisions keep his words (no added only/never).
+6. Helpers may hand back (SubagentHandback allowed).
+NOT overnight: F244 Capsules (waits F227/F216), rulebook-writer skill, Define pillars (need Muzzy). Morning card per item; Sirius leftovers go to HIS game CLI (rulebook contradiction, GDD line 45 loop). Watch CLI = BMUZ only.
+Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first. Earlier notes: archive/log.md.
 
 
 Reviewed through: F242 — The record checks itself on every change (2026-12-06): fresh read-only reviewer read cd556cb..8d195ee → 12 findings (1 high, the record turn could not read — checked by main in engine.js judgeTool), all fixed red-first in 98df96b + c069d7f, re-run by main (node 450/0 fail, plugin 245/245) · F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
