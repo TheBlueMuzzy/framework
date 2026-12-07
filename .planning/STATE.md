@@ -8,11 +8,11 @@ Known red, not from this: bmuz tests/script.node.test.mjs:53 (script.md behind t
 Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first.
 
 
-Reviewed through: F242 — The record checks itself on every change (2026-12-06): fresh read-only reviewer read cd556cb..8d195ee → 12 findings (1 high, the record turn could not read — checked by main in engine.js judgeTool), all fixed red-first in 98df96b + c069d7f, re-run by main (node 450/0 fail, plugin 245/245) · F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
+Reviewed through: F245 — A reply that asks back is not an answer (2026-12-07): fresh read-only reviewer read 70c8574..b72351e → 7 findings, all fixed red-first in 465040b + 4fe1a54, re-run by main on the merge 58dae5d (plugin 255/255, node 475/1 known red) · F242 — The record checks itself on every change (2026-12-06): fresh read-only reviewer read cd556cb..8d195ee → 12 findings (1 high, the record turn could not read — checked by main in engine.js judgeTool), all fixed red-first in 98df96b + c069d7f, re-run by main (node 450/0 fail, plugin 245/245) · F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
 
 ## Where we are
 Stage: develop   Milestone: BMUZ 1.0 — The rebuild   Sprint: 67
-Doing: F245 — A reply that asks back is not an answer — building (plan item 1 of 6)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.16.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
+Doing: F245 — A reply that asks back is not an answer — built + merged (bmuz 58dae5d), waits on Muzzy's live look (plan item 1 of 6)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.16.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
 Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framework (public since 2026-10-23), tag v0.43.0
 
 ## Key facts
