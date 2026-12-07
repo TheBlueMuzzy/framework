@@ -1,14 +1,15 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-07 ~02:30 — OVERNIGHT PLAN (Muzzy watched-session lessons; he says "go"). Sources: ROADMAP Ideas dated 2026-12-07, F242 ext, bmuz B013/B014 (P1)/B015; evidence = sirius .bmuz/journal.jsonl. Linear on bmuz dev/bmuz-1-0 (F242 on dev/f242-record-check); /develop + helpers, test red first, commit per task, /save per item:
-1. P1 root: a reply that asks back is not an answer (judge answer / correction / question; script fixes WHAT, not words) + B014 box names and shows what it checks.
+2026-12-07 OVERNIGHT PLAN (on "go"). Sources: ROADMAP Ideas 2026-12-07, F242 ext, bmuz B013/B014/B015; evidence: sirius .bmuz/journal.jsonl. Linear on bmuz dev/bmuz-1-0 (F242 on dev/f242-record-check); /develop + helpers, test red first, commit per task, /save per item:
+0. FIRST, security pass (Muzzy 2026-12-07: "fix it all and make sure those are standards met every time"; Roll Better: "just hide the ID", it stays live as his demo/portfolio): all 5 gaps + tidy-up in ~/Documents/dev/.scratch/security-2026-12-07/audit.md (not in public repos until fixed), then the 15 as standing checks (guards / deliver checklist). Deploys wait for his OK in the morning.
+1. P1 root: a reply that asks back is not an answer (script fixes WHAT, not words) + B014.
 2. F242 ext: a replacing decision rewrites every copy; rulebook done-check catches contradictions.
 3. Draft, don't ask: Flow as modules, secrets, names (B015); boxes carry the thing (ref slot); B013 label sweep.
 4. Sketches start from Muzzy; steps read saved how-we-work decisions.
 5. Decisions keep his words (no added only/never).
 6. Helpers may hand back (SubagentHandback allowed).
-NOT overnight: F244 Capsules (waits F227/F216), rulebook-writer skill, Define pillars (need Muzzy). Morning card per item; Sirius leftovers go to HIS game CLI (rulebook contradiction, GDD line 45 loop). Watch CLI = BMUZ only.
+NOT overnight: F244, rulebook-writer, Define pillars. Morning: a card per item.
 Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first. Earlier notes: archive/log.md.
 
 
