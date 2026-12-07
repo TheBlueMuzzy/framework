@@ -1,16 +1,10 @@
 # Game Framework — State
 
 ## ▶ RESUME HERE
-2026-12-07 OVERNIGHT PLAN (on "go"). Sources: ROADMAP Ideas 2026-12-07, F242 ext, bmuz B013/B014/B015; evidence: sirius .bmuz/journal.jsonl. Linear on bmuz dev/bmuz-1-0 (F242 on dev/f242-record-check); /develop + helpers, test red first, commit per task, /save per item:
-0. FIRST, security pass (Muzzy 2026-12-07: "fix it all and make sure those are standards met every time"; Roll Better: "just hide the ID", it stays live as his demo/portfolio): all 5 gaps + tidy-up in ~/Documents/dev/.scratch/security-2026-12-07/audit.md (not in public repos until fixed), then the 15 as standing checks (guards / deliver checklist). Deploys wait for his OK in the morning.
-1. P1 root: a reply that asks back is not an answer (script fixes WHAT, not words) + B014.
-2. F242 ext: a replacing decision rewrites every copy; rulebook done-check catches contradictions.
-3. Draft, don't ask: Flow as modules, secrets, names (B015); boxes carry the thing (ref slot); B013 label sweep.
-4. Sketches start from Muzzy; steps read saved how-we-work decisions.
-5. Decisions keep his words (no added only/never).
-6. Helpers may hand back (SubagentHandback allowed).
-NOT overnight: F244, rulebook-writer, Define pillars. Morning: a card per item.
-Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first. Earlier notes: archive/log.md.
+2026-12-07 · Security pass (plan item 0; Muzzy: "fix it all and make sure those are standards met every time"; Roll Better "just hide the ID"). DONE: secret scanning ON in every public repo; GG6 scans file contents; engine helpers write only their step files (bmuz d7cec67); Roll Better hides the seat key (roll-better 068f3c1, LOCAL: pushing master deploys → his OK + smoke pass); release.mjs + deliver.mjs refuse keys; Security line on every release checklist → ~/.claude/references/security-checks.md. Detail: archive/log.md.
+LEFT of item 0: per-address limits on rooms + /words/submit (M); Roll Better dice trusted from the client (M, only if revived); stale ROADMAP Ideas bots/daily-writes line. Then plan items 1–6 (archive/log.md 2026-12-07 ~10:40): 1 a reply that asks back is not an answer + B014 · 2 F242 ext · 3 draft-don't-ask (B015, B013) · 4 sketches start from Muzzy · 5 decisions keep his words · 6 helpers may hand back.
+Known red, not from this: bmuz tests/script.node.test.mjs:53 (script.md behind the Design doc); check:version wants a headless run for Claude Code 2.1.337.
+Working rule (Muzzy 2026-12-06): games run on `bmuz go`; Claude builds BMUZ (/develop + helpers), reading the game's .bmuz/journal.jsonl first.
 
 
 Reviewed through: F242 — The record checks itself on every change (2026-12-06): fresh read-only reviewer read cd556cb..8d195ee → 12 findings (1 high, the record turn could not read — checked by main in engine.js judgeTool), all fixed red-first in 98df96b + c069d7f, re-run by main (node 450/0 fail, plugin 245/245) · F238 — Safety backstops (2026-12-01): fresh read-only reviewer ran ~160 inputs through guard-edits → 6 findings (1 high, reproduced by main), all fixed in 9c86882, re-checked by main by hand · F239 — CLAUDE.md checked against reality (2026-12-01): main read the script (read-only, no writes or commands) and re-ran its tests · older: archive/log.md
