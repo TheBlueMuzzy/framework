@@ -12,7 +12,7 @@ Reviewed through: F245 — A reply that asks back is not an answer (2026-12-07):
 
 ## Where we are
 Stage: develop   Milestone: BMUZ 1.0 — The rebuild   Sprint: 67
-Doing: F245 — A reply that asks back is not an answer — built + merged (bmuz 58dae5d), waits on Muzzy's live look (plan item 1 of 6)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.16.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
+Doing: F246 — A correction reaches every copy — building (plan item 2 of 6; F245 built + merged as bmuz 58dae5d, waits on Muzzy's live look)   Branch: dev/bmuz-1-0   Version: 0.44.0 (rooms 0.16.0 · table 0.8.2 · UI kit 0.43.1 · Dev Kit 0.32.0 · crashes 0.3.1 · audio 0.5.0 · saves 0.9.0 · version 0.3.0 · ai 0.9.0 · lint 0.4.1 · tutorial 0.1.1)
 Live: nothing to host (library) — repo https://github.com/TheBlueMuzzy/framework (public since 2026-10-23), tag v0.43.0
 
 ## Key facts
