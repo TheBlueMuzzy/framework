@@ -599,7 +599,7 @@ Notes (F246, f246-builder 2026-12-08): bmuz dev/f246-every-copy (b6dee20 task 1 
 ## F247 🧱 BMUZ's own question card (pulled in 2026-12-14 — Muzzy, after 9 proof rounds: "great. this is working well. Now... you need to integrate this functionality into the entirety of BMUZ flow… look at all the script and modify it to work with the new flow. after a clear"; build on its own bmuz branch `dev/f247-card` in a worktree from dev/bmuz-1-0)
 Done when: in a fresh BMUZ project, every question in every stage (Ideate → Release, the bug side trip) is asked in BMUZ's own card, following every rule in ROADMAP F247; Claude's built-in box is never used in a BMUZ project; Muzzy runs Ideate on Doom Dial and every question passes his test.
 Reference: bmuz docs/proofs/F247-card (248aac2) — the proof he passed, with what each round proved.
-- [ ] 🤖 1. Read first: the proof + its README; script.md (108 box · 130 say · 8 free lines); how boxes flow today (register.tsx say tool → AskUserQuestion handler ~3242, recordAnswerLines, holdReply/recordRuling; engine.js boxReplies, needsRuling/readRuling, boxPick, HEADER_MAX, optionCountProblem, fakeTypeOptionProblem, isChatInstead, rewordBox). Write the plan into this section before coding.
+- [x] 🤖 1. Read first: the proof + its README; script.md (108 box · 130 say · 8 free lines); how boxes flow today (register.tsx say tool → AskUserQuestion handler ~3242, recordAnswerLines, holdReply/recordRuling; engine.js boxReplies, needsRuling/readRuling, boxPick, HEADER_MAX, optionCountProblem, fakeTypeOptionProblem, isChatInstead, rewordBox). Write the plan into this section before coding.
 - [ ] 🤖 2. script.md format: a box line's choices are either a way to answer by typing (`hint:` what the chat box asks for) or a whole answer; every question leads with what to type; no "Type something else"/"Chat about this" stand-ins; script check refuses a line that breaks the rule (Lesson → check)
 - [ ] 🤖 3. Rewrite all 108 box lines to the new format (one question per card; a group = one card with the step row + summary + Submit answers)
 - [ ] 🤖 4. Engine: the card drawn from the engine's own state (AbovePrompt + Placeholder + prompt.submit), not handed to Claude to copy; Claude's AskUserQuestion refused in BMUZ projects; typed replies judged by the F245 rulings (answer / asked back / correction), not a trailing "?"; whole-answer picks saved in the choice's words (+ his added words, joined cleanly); the chat box emptied after each taken answer; a way out on every card (close / "not now" keeps answers, "bmuz go" reopens); nothing answers before Enter; receipts in the chat as his message
@@ -608,3 +608,136 @@ Reference: bmuz docs/proofs/F247-card (248aac2) — the proof he passed, with wh
 - [ ] 🤖 7. Review (fresh read-only reviewer) + fixes red-first, then merge to dev/bmuz-1-0
 - [ ] 🙋 8. Live look: Doom Dial (reset to a fresh `bmuz new`) through Ideate with the card; Claude watches the journal
 Check: every rule in ROADMAP F247 holds on the live look; no AskUserQuestion call in the journal.
+
+Plan (task 1, 2026-12-14): (paths are bmuz worktree `.scratch/bmuz-f247`, 248aac2; "not checked" = not read first-hand)
+
+**What is there today (read first-hand)**
+- script.md: 108 box · 130 say · 8 free lines (`grep -c` on the `## id · kind` headers); 242 box options, 37 of them a "next, tell me…" step, 5 `[each]`, 7 `many: yes`.
+- Box format (script.md:13-21): `? question` (may run several lines), `header:` ≤12 chars, `many: yes`, `show: {slot}`, `done:/try:/todo:` card parts, `- label — description`, `[if slot]` / `[each slot]`.
+- Parser + its checks: engine.js parseScript (:2059): header ≤12, 1–4 options; renderLine (:2217) refuses <2 or >4 options; boxHeader/HEADER_MAX (:2297).
+- Script checks over pipelines: checkLines (gate approve not first), freeQuestionProblems ("every question is a box", :2396), handbackProblems (:2429), stepInQuestionProblems (:2579), sendsProblems — run by plugin/scripts/check-pipeline.mjs and tests/script.node.test.mjs.
+- Flow today: say tool (register.tsx sayTool :2006) renders a box and hands it to Claude to copy (`state.boxes`, :2216-2227) → Claude calls AskUserQuestion → tool.call handler (:3242-3375) checks optionCountProblem / fakeTypeOptionProblem / boxProblem (word-for-word copy) / hiddenTextProblem, then reads the result with boxReplies (engine.js :1360).
+- Own words → holdReply (register :1957) → Claude rules with say {"ruling"} → readRuling/applyRuling (engine :1404/:1440) → recordRuling (register :1968) journals `answer` and sets waitFor/lastBox.
+- "Chat about this" → isChatInstead (engine :1303) reopens the line as a free ask (register :3305-3322); asked back on a box → rewordBox (engine :1514) re-asks in Claude's words.
+- Gates don't use AskUserQuestion: askGate uses Claude Code's own `$.ui.ask` dialog (register :1502-1524); so does offerNext's "stay or move on" (register :1284).
+- Step-in boxes: bug.often (bugTool register :2387) and research.found / research.lost (researchBoxAsked :2815) also go through AskUserQuestion.
+- recordAnswerLines (register :1423) is NOT about boxes: it reads "1 yes" answers to the hand-off card's numbered questions (.bmuz/questions.json), last in prompt.submit (:3707).
+- Scripts read box answers from the journal in Claude Code's `"<question>"="<answer>"` shape: deliver.mjs boxPick :268 (needs the exact label then `"`), launch.mjs :126 and :473, ideate.mjs :35 (quote check).
+- The band already draws in AbovePrompt (register :4068, atom `band` :9); the card must share that hook.
+- Pipelines list AskUserQuestion in step tools 52 times (define 12, design 19, ideate 9, discover 6, …); 14 craft notes name it.
+- Proof (docs/proofs/F247-card/hooks/register.tsx): card in an atom; prompt.submit reads only `origin` absent/`composer` (:144); `drop` + `$.prompt.fill('')` after 60 ms empties the box (:61-64); a number alone on a typing choice only points the hint (:93, :112); number + words (:167-174); "close/cancel/stop/not now" (:148); "submit" posted after 120 ms because a prompt hook can't submit (:116-121); receipt `asUser: true` (:103); hidden note attached when its own receipt passes its hook (:137-140).
+- Proof shortcuts that must NOT port: asked back = trailing "?" (:159); answers only in memory (atom, lost on reload); fixed QUESTIONS array; pick + words joined with ". " (:172 — STATE flagged it).
+- Regression confirmed: ideate.material (script.md:59) is a box with no way to paste in it, against ASK_RULE (engine :1136, "Links … never the box"). The card fixes it by design: "Share links" becomes the first typing choice.
+
+**Task 2 — the line format (engine.js parseScript + the check)**
+- Keep the `## id · box` header and `- label — description` lines (smallest change to 108 lines, every reader of `box.options` keeps working).
+- A choice whose description starts `hint:` is a WAY TO ANSWER BY TYPING: the words after `hint:` are what the chat box's hint says; its number only points the hint at it.
+- Any other choice is a WHOLE ANSWER: number + Enter answers with its label (the description stays a note under it).
+- The first `hint:` choice is pointed at when the card opens, so plain typing always works.
+- `pick: only` marks a closed card (Must/Should/Could/Won't, yes/no checks, pick-any lists): no typing choice needed; a number may still carry words.
+- `why:` (optional) = what "What's this for?" says; without it the engine uses the step's own `description` from the pipeline JSON (every talk step has one, e.g. ideate.json "Your links, files and folders…").
+- `header:` stays (the step-row name), limit 24, not 12; no 2–4 count: 1–9 choices before `[each]`, at most 20 after it.
+- `show:`, `done:/try:/todo:`, `[if]`, `[each]`, `many: yes` stay and are drawn in the card.
+- Example 1 — before (script.md:43): `? **Your Idea** / Tell me about your game in your own words… If you're not sure yet, just say so.` · `- Not sure yet — help me find a spark first` · `- It's in my notes — read what I share next instead`
+- Example 1 — after: same question less "If you're not sure yet, just say so." · `- Tell me about it — hint: Type about the game: what it is, what you love about it` · `- Share links to my notes — hint: Paste links (Alt+V): Drive, GitHub, or a folder` · `- Not sure yet — help me find a spark first`
+- Example 2 (links, the regression) — before (script.md:59): `- Never mind — no links to share, carry on` · `- In this folder — read what I put in this project's folder`, and the question ends `just say "never mind"`.
+- Example 2 — after: question ends after "…folder and file links from your computer." · `- Share links — hint: Paste links (Alt+V): Google Drive, GitHub, or a folder or file on this computer` · `- Never mind — no links to share, carry on` · `- In this folder — read what I put in this project's folder`
+- Example 3 (a group, define.platform.where + .first said in one call — craft/define-platform.md:5) — before: two AskUserQuestion questions, tabs "Holding" / "First".
+- Example 3 — after: one card, step row `● Holding · ○ First`, `define.platform.where` gets `pick: only` (many: yes: "1 3" picks two), `define.platform.first` gets `- Somewhere else — hint: Type where it goes first`; after the last one the summary + Submit answers.
+- Example 4 (a step choice) — before (define.loop.ok): `- Change something — next, tell me what`; after: `- Change something — hint: Type what to change`.
+- The check (new engine.js `cardLineProblems(script)`, run by parseScript's problems, so check-pipeline.mjs and tests/script.node.test.mjs refuse it): (a) a description that starts "next," is a step → make it `hint:`; (b) a whole-answer choice whose label/description says type/paste/write/link/"tell me"/"in your own words" stands in for typing → make it `hint:` (the FAKE_LABEL / FAKE_DESC patterns of engine :1196-1206 move here, run on the script instead of on Claude's box); (c) "Type something", "Chat about this", "Other" labels refused; (d) a card with no `hint:` choice and no `pick: only`; (e) a hint over 70 characters (one Placeholder line); (f) a choice that names links/paste as a whole answer (the regression, kept forever).
+- freeQuestionProblems keeps "every question is a card" (wording only); the 6 free lines no pipeline lists (define.platform.someday, define.scope.smallest, define.scope.chart, design.players.online, design.players.length, deliver.notready) stay as spec words; any.decided.what / .which (register decidedTool) become cards with one `hint:` choice.
+- Lesson → check: the rule lives in cardLineProblems, so a new line that breaks it can't land.
+
+**Task 3 — the 108 lines**
+- Mechanical part: the 37 "— next, …" options → `hint:` with the next-words as the hint ("Change some — next, tell me which" → `hint: Type which ones`).
+- Judgement part: each card gets a first typing choice where the question asks for words (Your Idea, Feelings, Pillars, Pitch, Loop, Rulebook…); closed ones get `pick: only` (scope Must/Should/Could/Won't, platform lists, bug.often, gates).
+- "Show me your take" stays a whole answer (Claude drafts, then any.keep / the "… ok" card checks it).
+- Approved words are kept wherever they survive; each change the spec comparison (tests/script.node.test.mjs:53, already known red) flags goes into framework research/bmuz-vision/bmuz-design-doc.html in the same task, so the test turns green.
+- Craft notes that say "AskUserQuestion", "Chat about this" or "ask both in one AskUserQuestion call" are rewritten to "say the line; the card asks it" (14 notes).
+
+**Task 4 — the engine (step logic in engine.js, Claude Code calls only in register.tsx)**
+- State lives in `.bmuz/state.json` as `state.card` (survives a new window; "bmuz go" reopens it); the atom `card` only mirrors it for drawing, updated in save() beside showBand.
+- `state.card` = { step, kind: step | gate | stepin, lines: [{ id, n, key, question, header, show, parts, choices, many, pickOnly, slots, why }], i, answers, mode: asking | review | closed, pointed, heldLine }.
+- engine.js, pure (new): `cardFrom(rendered[], opts)` builds it from renderLine's output (the engine's own words: Claude never copies a box again); `cardInput(card, text)` → { card, act } for one typed message; `cardSummary(card)`; `cardReceipt(card)`; `cardAnswerText(line, answer)` in the journal's `"<question>"="<label>"` shape; `cardPlaceholder(card)`; `cardOpen(state)`.
+- cardInput acts: `close` (close/cancel/stop/not now) · `skip` (0) · `point k` (a typing choice's number alone) · `pick k, more` (a whole answer, with any words after the number; "1 3" on a pick-any card) · `typed text` · `submit` (review mode: submit/send) · `change i` · `pass` (a /command, "bmuz …", or nothing open).
+- sayTool (register :2006): a box line now sets `state.card` and answers Claude "The card is up above the chat box. Write nothing else (one short line at most) and end your turn." — state.boxes and the AskUserQuestion copy go.
+- Words said with a box in the same call (a short line before it) are still checked word for word by unsaid() (that check is for say lines and stays).
+- prompt.submit (register :3407), before the open-ask branch: typed by him (origin absent/`composer`, proof :144) and `cardOpen(state)` → cardInput decides.
+- A whole-answer pick: stored at once as ruling "option" (F245: the script's own answer needs no ruling), journal `answer` with `lines`, `via: "card"`, text `"<question>"="<label>"` and his added words in `more` (so deliver.mjs boxPick's `"${label}"` match keeps working); the typed prompt is dropped and the box emptied (proof clearBox).
+- His added words are shown and told to Claude as "<label> — <his words>" (fixes the ". " join STATE flagged).
+- A typed reply: passes through to Claude as his own message (his receipt for free) and is held for the F245 ruling exactly as today: holdReply(via "card") → say {"ruling"} → recordRuling; the card stays up, marked "reading your answer…".
+- Ruling "answer" / "correction": stored (recordRuling unchanged), the card moves to the next open question, or to review / closes.
+- Ruling "asked back": nothing stored, the card stays on that question, Claude answers him in its own words in the chat; the card keeps the script's words (no reword).
+- A group (several box lines in one say call) = one card with the step row ✓ ● ○, the last answer under it, then the summary with "change" and Submit answers; Submit posts "My answers: …" as his message (asUser) and the step goes on.
+- A single question needs no summary: Enter is the submit; a pick posts its receipt (the choice's words, as his message) and the step goes on.
+- Nothing answers before Enter: no number hotkeys; a click on a choice puts "<n> " in the chat box (`$.prompt.fill`, proof :113); a click on a typing choice points the hint.
+- The chat box is emptied after every answer the card takes (`drop` + `$.prompt.fill('')` after ~60 ms, proof :61).
+- The way out: "✕ close" on the card or typed close/cancel/stop/not now → mode closed, nothing sent, answers kept, the band says "card closed · bmuz go reopens it"; the step stays open with no nudge and no stall (isStalled treats a closed card like an open ask).
+- "bmuz go" with a closed card reopens it where it was (advance → a `cardOpen` check before startTalk).
+- A message typed while the card is closed goes to Claude as plain chat with a note: not an answer, "bmuz go" reopens.
+- "What's this for?" (a button, not "?" — "?" first opens Claude Code's help, proof README) posts an engine message asking Claude to say the `why` in 1–2 lines; the card stays.
+- Holds: step_done is refused while a card of this step is open or closed with lines unanswered (replaces askedBackHold); rulingHold stays.
+- Gates: askGate and offerNext stop using `$.ui.ask`; a gate is a card of kind gate (whole answers from gateWords, his typed words through gateTyped, applyGate unchanged) — the "every question in the card" of Done-when.
+- Step-ins: bug.often and research.found / .lost are cards of kind stepin; their answers go where they go today (stepin.answer, researchAnswer).
+- AskUserQuestion is refused in every BMUZ project (ctx set), whatever the state: judgeTool's first check, "BMUZ asks with its own card: say the script line".
+- Auto runs don't change: no card, the say tool's auto answer stands ("take the answer from the test answers").
+- The hand-off card's "1 yes" (recordAnswerLines) runs only when no card is open, so a number never answers both.
+- Reused: renderLine, fillTemplate, gateWords / gateTyped / applyGate, holdReply, readRuling / applyRuling / recordRuling, rulingHold, askOpen idea, journal shapes, unsaid, the band hook, endsWithCommand.
+- Replaced: sayTool's box branch, the AskUserQuestion handler (:3242-3375), askGate's dialog, offerNext's dialog, researchBoxAsked, bugTool's box hand-off, nudgeFor's AskUserQuestion words, ASK_RULE + SCRIPT_RULE's box half, sayNext's box branch, the 52 AskUserQuestion entries in pipeline tools lists.
+- Receipt check first: confirm in the Claude Code types whether `$.prompt.submit` takes `context`; if yes, the engine's note rides on the receipt directly; if not, it rides via the hook as in the proof (:137-140) — a plugin test must prove the note arrives (see Risks).
+
+**Task 5 — dead code out, each with its tests**
+- boxProblem (engine :2326) — tests/script.node.test.mjs, plugin tests that ask boxes exactly.
+- hiddenTextProblem, cutCard, CARD_BEFORE (engine :1170-1192) — tests/f236, tests/ideate.
+- fakeTypeOptionProblem (engine :1208) — moved into cardLineProblems (task 2); tests/f235, tests/ideate move with it.
+- optionCountProblem, isShapeRefusal (engine :1224, :1239) — tests/f231.
+- isNobodyToAsk, isPersonDeclining (engine :1245, :1128) — tests/f231, tests/f235; auto-detection keeps questionToolExists (register :762) and `-p`.
+- isChatInstead, chatNote, CHAT_LINE + script line any.chat (engine :1303-1310) — tests/f235.
+- boxReplies, needsRuling, answerText's box parsing (engine :1360-1400, :1335) — tests/f245 (the ruling tests move to card replies).
+- rewordBox, REWORD_MAX, askedBackFor/askedBackHold/askedBackOpen, boxKey and the "reword" path of sayTool (engine :1514, :1350, :1477-1505; register :2132-2147) — tests/f245.
+- HEADER_MAX 12 / boxHeader's cut (engine :2297) — tests/f235.
+- waitWhat, nextPick, WAIT_LINE + any.wait, state.waitFor, say {"wait": true} (engine :2684-2706; register :2027-2046, :1571-1573) — tests/f236, tests/f241.
+- TYPE_LINE + any.type (engine :2676; register :2018, :2170-2173) — tests/f233.
+- boxPick + stepInBoxWords + stepInAnswerNote (engine :2591-2618) — tests/f235, plugin engine.test.tsx; deliver.mjs keeps its own boxPick (same journal shape).
+- sayNext's AskUserQuestion branch, ASK_RULE's box sentences, nudgeFor's wording — tests/ideate, tests/f245, tests/script.
+- register.tsx: state.boxes, asksOpen, quietWait 'declined', askClosedThisTurn's box use, the AskUserQuestion handler — plugin engine.test.tsx (~60 AskUserQuestion calls, :112-1943).
+- Old project state: on load, `state.boxes`, `waitFor` and a box-born `ask` are dropped (the step asks again with the card); Sirius (paused in Design) loads clean.
+
+**Task 6 — tests**
+- node (pure engine.js): cardLineProblems on every rule (a)–(f), and a test that the real script.md has none.
+- node: cardInput on each act: close / not now / 0 / a typing number only points / a pick / "2 but only on weekends" / "1 3" on pick-any / 10+ on [each] / a /command / "bmuz go" / empty.
+- node: the receipt and summary text; "<label> — <his words>" join; the journal answer text keeps `"q"="label"` (deliver.mjs boxPick on it returns the label).
+- node, "Ideate through the card": load the real ideate.json + script.md, render every box line of every talk step with sample slots, build each card, feed typed / picked answers through cardInput, check every card has a typing choice or `pick: only`, links are always a typing choice, and every answer lands in the right line.
+- plugin (claude plugin test, engine.test.tsx — it can mount AbovePrompt (:1009) and submit prompts (:231)): say a box → the card shows, AskUserQuestion is refused; a typed reply passes with the ruling note and the card stays; "asked back" keeps it; "answer" moves it; a pick is dropped, stored, the box emptied, a receipt sent; close keeps answers and "bmuz go" reopens; a gate as a card approves; a step-in card; step_done refused while a card is open; Placeholder shows the pointed hint.
+- plugin: the receipt's hidden note reaches Claude (the risk below).
+- Headless: a `-p` run can't drive the card — it is an auto run that never asks (tests/run.sh:4, judgeTool :1554) and has no chat box or AbovePrompt to draw in. What proves it instead: the node Ideate walk + the plugin tests + task 8's live look; the existing ideate-garden headless scenario (tests/headless.mjs :604) gets one more check: no AskUserQuestion anywhere in its journal.
+
+**Who builds what**
+- Builder A (one helper, engine + motor): task 2's parser + check first (engine.js, tests/script.node.test.mjs), then task 4 (engine.js, register.tsx, plugin/types, pipelines/*.json tools lists), task 5, and the engine/plugin half of task 6.
+- Builder B (second helper, words): starts once A's task 2 lands — task 3 (plugin/script.md, plugin/craft/*.md, framework bmuz-design-doc.html) and the script word tests (ideate-script, define-script, design-script, script.node.test.mjs's spec test).
+- No file overlap: A never edits script.md or craft notes; B never edits engine.js, register.tsx or pipelines.
+- A's task 4 and B's task 3 run side by side; A's card tests use fixture lines until B's script lands, then the node Ideate walk runs on the real one.
+- **Weighed:** one builder for engine + motor because sayTool, the prompt hook and the holds share state.card (split them and two helpers edit the same flow) · B in parallel saves the longest, most mechanical part · standard: one owner per file · case against: B's words may need a format tweak mid-way — A owns the format, B reports, main decides.
+
+**Engineering picks**
+- Card state in `.bmuz/state.json`, atom only for drawing. **Weighed:** the proof's atom-only state lost answers on reload; every other open question already lives in state.json (askOpen); against: one more save per answer (cheap).
+- `hint:` inside the description slot, not a new line kind. **Weighed:** 242 option lines keep their shape and every `box.options` reader works; against: one prefix to remember (the check enforces it).
+- Typed replies go to Claude for the F245 ruling at once; picks need no Claude turn. **Weighed:** his rule — asked back keeps the card up — needs judgement now, not at Submit; the existing hold/ruling code is reused whole; against: one Claude turn per typed answer (it is his message anyway).
+- No reword: asked back, Claude explains in chat and the card keeps the script's words. **Weighed:** the card is no longer something Claude copies, so there is nothing to reword; F245's "never restated" is met by Claude's own answer; against: the card's question stays the same words (the chat beside it carries the new ones).
+- Gates and step-ins move to the card. **Weighed:** Done-when says every question; `$.ui.ask` is a built-in dialog like the box he rejected; against: the gate's approve path is old, tested code — kept, only the asking changes.
+- Journal shape kept (`"q"="label"` + `more`). **Weighed:** deliver.mjs, launch.mjs and ideate.mjs read it today; against: `more` is one new field ideate.mjs's quote check must read (B or A adds it, with a test).
+
+**Risks**
+- A message the plugin sends from a timer skips the plugin's own prompt hook (register.tsx comment above advance(), ~:1560); the proof's receipt note relied on that hook (:137-140) — whether it fired for the typed "submit" isn't proven. Not checked: `$.prompt.submit`'s `context` field. First thing A checks, with a plugin test.
+- AbovePrompt has a row limit (`maxRows` in its props, engine.test.tsx :286): a long `show:` (a rulebook section) may not fit; then the engine writes the shown thing in the chat (a say line, word-for-word checked as today) and the card says "shown above".
+- Band + card in one AbovePrompt hook: the band's line goes on top of the card.
+- `e.props.hasSurvey` (proof :198): Claude Code's survey takes the space; the card waits (as in the proof).
+- Claude Code version: the proof ran on his current build; check:version pins a build (tests/claude-version.mjs) — A confirms AbovePrompt `Button`, `Placeholder`, `$.prompt.fill`, `drop`, `asUser` on the pinned build.
+- Two-digit numbers on `[each]` cards (7 UI styles, sketch lists): the proof read one digit (:167); cardInput reads 1–2.
+- The spec comparison test is already red (STATE "known red" script.node.test.mjs:53); task 3 must end with it green, not add more red.
+- Not checked: how Claude Code draws a `drop`ped prompt in the transcript on the Desktop app (the proof ran in the terminal).
+
+**Questions for Muzzy (what he sees)**
+1. A one-question card: Enter answers it at once (my pick) — or always end on the summary + Submit answers, even for one question?
+2. A choice plus your words shows as "Nothing to share — but there's a GitHub repo" (my pick, a dash) — OK?
