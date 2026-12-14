@@ -308,11 +308,11 @@ td.dot { text-align: center; }
   <p>From here on, each step shows exactly what BMUZ says. The style marks below are the only things that aren't the actual wording.</p>
   <div class="script">
     <p class="b">A message from BMUZ, word for word. <span class="slot">[a slot]</span> is filled from the game so far.</p>
-    <div class="box"><p class="bq">A question box, for choices</p><ul><li>An option <span class="desc">its description</span></li></ul></div>
+    <div class="box"><p class="bq">A question, in BMUZ's own card above the chat box (F247)</p><ul><li>A way to answer by typing <span class="desc">hint: what the chat box asks for</span></li><li>A whole answer <span class="desc">its description</span></li></ul></div>
     <p class="note">→ what happens next (not shown to the designer)</p>
   </div>
   <ul>
-    <li><b>Free answers go in the chat</b>: your next message is the answer, and Ctrl+V / Alt+V work there. <b>Choices go in a question box.</b> No option ever stands in for typing.</li>
+    <li><b>Every question is a card above the chat box</b> (F247, Muzzy 2026-12-14: "any time you need an answer from the user, you have to give them the opportunity to actually type that in"). The chat box is where the answer is typed or pasted (Ctrl+V / Alt+V). A choice is either a way to answer by typing (its number points the chat box's hint at it) or a whole answer (its number + Enter); never a step, and never a stand-in for typing.</li>
     <li>Every step opens the same way: its <b>title</b> in bold, then one or two lines on what it's for.</li>
     <li>A question your material already answered is skipped, and its answer is shown with a one-tap Keep.</li>
     <li>The band under the chat always shows <span class="slot">Stage · step N of M · Step name</span>, e.g. <code>Define · 3 of 8 · The Pitch</code>.</li>
@@ -349,7 +349,7 @@ td.dot { text-align: center; }
   <article class="step">
     <header><span class="num">1.1</span><h4>Your Idea</h4><span class="kind you">you · free text</span></header>
     <div class="script">
-      <p class="b"><b>Your Idea</b><br>Tell me about your game in your own words: what it is, what you love about it, anything you remember. Half an idea is fine. If you're not sure yet, just say so.</p>
+      <p class="b"><b>Your Idea</b><br>Tell me about your game in your own words: what it is, what you love about it, anything you remember. Half an idea is fine.</p>
       <p class="note">→ the designer's next message is the answer. Where the game stands (nothing yet / a concept / written / a prototype) is worked out from it, never asked.</p>
       <p class="note">→ only if they're not sure yet:</p>
       <p class="b">No problem: lots of games start that way. Three quick questions to find a spark. Answer one, two or all three, in one message:<br>
@@ -363,7 +363,7 @@ td.dot { text-align: center; }
   <article class="step">
     <header><span class="num">1.2</span><h4>Your Material</h4><span class="kind you">you · paste</span></header>
     <div class="script">
-      <p class="b"><b>Your Material</b><br>Share your links — paste them with Alt+V. I can read Google Drive folder and/or doc links, GitHub links, and even folder and file links from your computer. If you don't want to share any links, just say "never mind".</p>
+      <p class="b"><b>Your Material</b><br>Share your links — paste them with Alt+V. I can read Google Drive folder and/or doc links, GitHub links, and even folder and file links from your computer.</p>
       <p class="note">→ read the moment they press Enter (Drive, GitHub, files: read only; key and password files skipped). Progress shows in the band.</p>
       <p class="b">Reading <span class="slot">[4 links: 2 Drive docs, 1 folder (12 files), 1 GitHub repo]</span>…</p>
     </div>
@@ -380,9 +380,9 @@ td.dot { text-align: center; }
       <div class="box"><p class="bq">What next?</p><ul>
         <li>Carry on in Ideate (Recommended) <span class="desc">a few questions about what's still open, about 15 minutes</span></li>
         <li><span class="slot">[Jump to Define]</span> <span class="desc">only shown when the material already covers it: <span class="slot">[your notes already cover the feelings, pitch and core loop]</span></span></li>
-        <li>I need to correct something <span class="desc">next, tell me what I got wrong</span></li>
+        <li>I need to correct something <span class="desc">hint: Type what I got wrong</span></li>
       </ul></div>
-      <p class="note">→ "I need to correct something": <span class="b-inline">What did I get wrong? Tell me in your next message.</span></p>
+      <p class="note">→ "I need to correct something": what they type with it says what's wrong; only when it doesn't: <span class="b-inline">What did I get wrong?</span></p>
     </div>
   </article>
 
@@ -430,7 +430,7 @@ td.dot { text-align: center; }
         <li><span class="slot">[short name]</span> <span class="desc">answers: <span class="slot">[the one question]</span></span></li>
         <li><span class="slot">[up to 4, the riskiest first]</span></li>
       </ul></div>
-      <p class="b">Anything else you're unsure about, or torn between two ways of doing? Tell me and I'll add it, or say "that's all".</p>
+      <p class="b">Anything else you're unsure about, or torn between two ways of doing? Tell me and I'll add it.</p>
       <p class="b">Added to your sketch list: <span class="slot">[S01 Ball speed feel · S02 Two score layouts]</span>.</p>
     </div>
     <p class="src">One question per sketch, riskiest first, rivals side by side: Schell's prototyping principles · Mark Brown · the Experimental Gameplay Project.</p>
@@ -448,7 +448,7 @@ td.dot { text-align: center; }
       <p class="b"><b>Ideate is done.</b> Since you started, <span class="slot">[9]</span> chapters went from empty to loose, and <span class="slot">[2]</span> sketches are on the list.<br>The three questions that matter most for Define:<br><span class="slot">[1. … 2. … 3. …]</span></p>
       <div class="box"><p class="bq">Ready for Define?</p><ul>
         <li>On to Define (Recommended) <span class="desc">decide what the game is, on one page, about 30–45 minutes</span></li>
-        <li>One more thing first <span class="desc">next, tell me what to add or fix</span></li>
+        <li>One more thing first <span class="desc">hint: Type what to add or fix</span></li>
       </ul></div>
     </div>
   </article>
@@ -502,7 +502,7 @@ td.dot { text-align: center; }
       <p class="note">→ after their answer:</p>
       <p class="b">That sounds closest to <b><span class="slot">[challenge]</span></b>: <span class="slot">[overcoming something hard and getting better at it]</span>. Game designers often name eight kinds of fun: the senses, make-believe, drama, challenge, being together, discovery, self-expression, and simply passing time.</p>
       <div class="box"><p class="bq">Is that the right match?</p><ul>
-        <li>Yes, that's it</li><li>Closer to another one <span class="desc">next, I'll show the eight to pick from</span></li>
+        <li>Yes, that's it</li><li>Closer to another one <span class="desc">show me the eight to pick from</span></li>
       </ul></div>
       <p class="b">How would we know a player feels it? What would you see them do or say? For example: "they ask for a rematch straight away".</p>
       <p class="b">Last one: what would a game like this usually have that you deliberately don't want? Things that would be tempting to add, but aren't this game. "None I can think of" is fine.</p>
@@ -516,7 +516,7 @@ td.dot { text-align: center; }
       <p class="b"><b>The 3 Pillars</b><br>Pillars are three short rules about what this game is really about. Later, whenever we wonder "does this idea belong?", the pillars decide. Each is one to three words, plus a line on what it means here.<br>Two real examples:<br>· God of War (2018): Combat · Father &amp; Son · Exploration<br>· Destiny: Enjoyable by the Impatient and Distracted · Shared with Other People</p>
       <div class="box"><p class="bq">Want to see my take first?</p><ul>
         <li>Show me your take <span class="desc">built from your feelings and the game so far</span></li>
-        <li>I'll write my own <span class="desc">next, in your own words</span></li>
+        <li>I'll write my own <span class="desc">hint: Type three pillars: one to three words each, a line on each</span></li>
       </ul></div>
       <p class="note">→ "I'll write my own":</p>
       <p class="b">What are the three things <span class="slot">[game name]</span> is really about? One to three words each, and a line on what each means here.</p>
@@ -538,13 +538,13 @@ td.dot { text-align: center; }
       <p class="note">→ if yes, after the research:</p>
       <p class="b">Here's what I found: <span class="slot">[3 short lines: the closest games, what players miss in them, what's new here]</span>. Sources are on your project page.</p>
       <div class="box"><p class="bq">Want to see my take on the pitch, or write your own?</p><ul>
-        <li>Show me your take</li><li>I'll write it <span class="desc">next, in your own words</span></li>
+        <li>Show me your take</li><li>I'll write it <span class="desc">hint: Type 3–5 lines to the player ("You…"), then the one-liner</span></li>
       </ul></div>
       <p class="note">→ "I'll write it":</p>
       <p class="b">Write it in 3–5 lines, as if the reader is the player: "You…". Then one line: who am I, what am I doing, and why is it cool?</p>
       <p class="note">→ "Show me your take":</p>
       <p class="b">Here's my take:<br><span class="slot">[3–5 lines, written to "you"]</span><br>One line: <span class="slot">[the one-liner]</span></p>
-      <div class="box"><p class="bq">How's that?</p><ul><li>Keep it</li><li>Change something <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">How's that?</p><ul><li>Keep it</li><li>Change something <span class="desc">hint: Type what to change</span></li></ul></div>
       <p class="b">What's the one thing that makes it different from the nearest game you'd compare it to?</p>
       <p class="note">→ skipped when the research already showed it · if they wrote "X meets Y": <span class="b-inline">What exactly do you take from <span class="slot">[X]</span>, and what from <span class="slot">[Y]</span>?</span></p>
       <p class="b">Last check: read the one-liner out loud. Can you say it in one breath? If not, what would you cut?</p>
@@ -562,7 +562,7 @@ td.dot { text-align: center; }
       <p class="b">What happens in 3 seconds, in 30 seconds, and in 3 minutes? And what's different the next time round, so it doesn't feel the same?</p>
       <p class="b">For <span class="slot">[each core verb]</span>: is it fun on its own? What does a good player do with it that a new player doesn't?</p>
       <p class="b">Here's your core loop:<br><b><span class="slot">[You draw → you plant → you score → (again)]</span></b></p>
-      <div class="box"><p class="bq">Is that the heartbeat?</p><ul><li>Yes, keep it</li><li>Change something <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Is that the heartbeat?</p><ul><li>Yes, keep it</li><li>Change something <span class="desc">hint: Type what to change</span></li></ul></div>
     </div>
     <p class="src">Fill-in sentence: Unity · challenge, action, reward: Brazie · 3 s / 30 s / 3 min and "different next time": Griesemer (Halo) · "is each verb fun?": Tim Ryan.</p>
   </article>
@@ -574,7 +574,7 @@ td.dot { text-align: center; }
       <div class="box"><p class="bq">Where is the player, and what are they holding? (pick any)</p><ul>
         <li>A phone</li><li>A computer, mouse and keyboard</li><li>A controller</li><li>A tablet</li></ul></div>
       <div class="box"><p class="bq">Which one platform first?</p><ul>
-        <li>The web <span class="desc">a link anyone can open</span></li><li>Phone app stores</li><li>Steam or another PC store</li><li>itch.io</li></ul></div>
+        <li>The web <span class="desc">anyone can play it in a browser</span></li><li>Phone app stores</li><li>Steam or another PC store</li><li>itch.io</li><li>Somewhere else <span class="desc">hint: Type where it goes first</span></li></ul></div>
       <p class="b">And which ones are "someday"? Name them, or say "none".</p>
       <div class="box"><p class="bq">Who else is playing? (pick any)</p><ul>
         <li>Nobody, it's solo</li><li>Friends on the same screen</li><li>Online, at the same time</li><li>Online, taking turns</li></ul></div>
@@ -591,7 +591,7 @@ td.dot { text-align: center; }
       <p class="note">→ separate reviewers read Part 1 (about 2 minutes). Per clash:</p>
       <p class="b"><span class="slot">[1]</span>. <span class="slot">["Quick games"]</span> and <span class="slot">[the pillar "Big comebacks"]</span> pull against each other: <span class="slot">[a comeback needs time to build, and a 3-minute game may not have it]</span>.</p>
       <div class="box"><p class="bq">What should we do?</p><ul>
-        <li>Keep both <span class="desc">I'll note it as a risk to test</span></li><li>Change one <span class="desc">next, tell me which and how</span></li><li>Park one for later <span class="desc">it goes to Ideas for Later</span></li></ul></div>
+        <li>Keep both <span class="desc">I'll note it as a risk to test</span></li><li>Change one <span class="desc">hint: Type which one, and how to change it</span></li><li>Park one for later <span class="desc">it goes to Ideas for Later</span></li></ul></div>
       <p class="note">→ none found:</p>
       <p class="b">Nothing clashes. <span class="slot">[One line on what holds it together.]</span></p>
     </div>
@@ -613,7 +613,7 @@ td.dot { text-align: center; }
       <p class="b">For each "won't", a quick reason, so we remember why: <span class="slot">[the won'ts]</span></p>
       <p class="b">Here's the effort vs impact chart, on your project page now. Effort is my estimate from research; impact is yours to correct. Anything in the wrong box?</p>
       <p class="b">Here's the vertical slice I'd build first: <span class="slot">[two lines]</span>.</p>
-      <div class="box"><p class="bq">Does that slice feel like the game?</p><ul><li>Yes</li><li>Change it <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Does that slice feel like the game?</p><ul><li>Yes</li><li>Change it <span class="desc">hint: Type what to change</span></li></ul></div>
       <p class="b">My first report:<br>· Risks: <span class="slot">[list]</span><br>· Needs research: <span class="slot">[list]</span><br>· New sketch ideas, added to your list: <span class="slot">[S03 …]</span></p>
     </div>
     <p class="src">MoSCoW (DSDM) · Effort vs Impact, the Action Priority Matrix · vertical slice: Game Developer on pre-production · "small game first": Derek Yu.</p>
@@ -627,7 +627,7 @@ td.dot { text-align: center; }
       Still open: <span class="slot">[chapter: what]</span>. That's fine; Design fills these.</p>
       <p class="b">Locking means Design builds on this page. You can still change it later; every change is logged.</p>
       <div class="box"><p class="bq">Lock the concept?</p><ul>
-        <li>Not yet: change something <span class="desc">next, tell me what</span></li><li>Lock it: on to Design</li></ul></div>
+        <li>Not yet: change something <span class="desc">hint: Type what to change</span></li><li>Lock it: on to Design</li></ul></div>
     </div>
   </article>
 
@@ -654,8 +654,8 @@ td.dot { text-align: center; }
   <article class="step welcome">
     <header><span class="num">3.0</span><h4>Welcome to Design</h4><span class="kind">teaches</span></header>
     <div class="script">
-      <p class="b"><b>Welcome to Design</b><br>The concept is locked. Now we work the game out in detail, in two halves.</p>
-      <p class="b"><b>The game itself</b><br>1. <b>Sketches</b>: we build the sketches on your list and play them<br>2. <b>The Rulebook</b>: the rules, written like a real rulebook<br>3. <b>Content &amp; Balance</b>: every card, unit, ability and number, in tables<br>4. <b>Change Over Time</b>: what changes within a game and between games<br>5. <b>Scope &amp; Risks, second pass</b>: the rulebook always adds things, so we size it up again</p>
+      <p class="b"><b>Welcome to Design</b><br>The concept is locked. Now we work the game out in detail. First, always: <b>The Core Loop</b>, one rough page of the whole game you can play. What you find playing it decides the order of the rest, riskiest first.</p>
+      <p class="b"><b>The game itself</b><br>1. <b>Variation Sketches</b>: small pages that each test one moment, from what playing the loop showed<br>2. <b>The Rulebook</b>: the rules, written like a real rulebook<br>3. <b>Content &amp; Balance</b>: every card, unit, ability and number, in tables<br>4. <b>Change Over Time</b>: what changes within a game and between games<br>5. <b>Scope &amp; Risks, second pass</b>: the rulebook always adds things, so we size it up again</p>
       <p class="b"><b>The digital game around it</b><br>6. <b>Players &amp; Opponents</b>: the computer opponent, online play, saving<br>7. <b>Look &amp; Sound</b>: the style, tested at real size<br>8. <b>Screens &amp; Menus</b>: every screen and what's on it<br>9. <b>The Build Plan</b>: how it all gets built, and in what order</p>
       <p class="b">This is the longest stage, usually a few sittings. The rulebook is the heart of it and gets rewritten many times; that's how good rulebooks are made. You can stop after any step, and everything is saved.</p>
     </div>
@@ -665,8 +665,8 @@ td.dot { text-align: center; }
     <header><span class="num">3.0</span><h4>The Order of Work</h4><span class="kind you">you · approve the plan</span></header>
     <div class="script">
       <p class="note">→ added from Muzzy's direction, 2026-12-05 (F241): Design's parts are a menu, not a fixed order. BMUZ reads what the game already has and proposes the order, riskiest first; the engine keeps only the hard rules (a part that needs another comes after it; nothing that is polish before the core loop is played; every Define risk settled by some part).</p>
-      <p class="b"><b>The Order of Work</b><br>I've read what <span class="slot">[Sirius Smugglers]</span> already has: <span class="slot">[rules fixed and played on paper, computer first]</span>. Here's the order I'd take Design in, the riskiest part first, and why:<br>1. <span class="slot">[The Rulebook: the rules are known, so we lay out the board and talk through one turn first]</span><br>2. <span class="slot">[Sketches: the core loop, rough and playable, before anything about feel]</span><br>3. <span class="slot">[…]</span><br>Then <b>The Build Plan</b> and the <b>Blueprint Review</b>, always last.<br>Define's risks, and where each gets settled:<br>· <span class="slot">[Online play with hidden information → Players &amp; Opponents]</span></p>
-      <div class="box"><p class="bq">Work in this order?</p><ul><li>Yes, this order</li><li>Change it <span class="desc">next, tell me what</span></li></ul></div>
+      <p class="b"><b>The Order of Work</b><br>I've read what <span class="slot">[Sirius Smugglers]</span> already has: <span class="slot">[rules fixed and played on paper, computer first]</span>. Playing the core loop showed: <span class="slot">[a turn is quick, but the board is hard to read]</span>. Here's the order I'd take Design in, the riskiest part first, and why:<br><span class="slot">[1. The Rulebook: the rules are known, so we lay out the board and talk through one turn first]</span><br><span class="slot">[2. Look &amp; Sound: the board must read at a glance]</span><br><span class="slot">[3. …]</span><br>Then <b>The Build Plan</b> and the <b>Blueprint Review</b>, always last.<br>Define's risks, and where each gets settled:<br>· <span class="slot">[Online play with hidden information → Players &amp; Opponents]</span></p>
+      <div class="box"><p class="bq">Work in this order?</p><ul><li>Yes, this order</li><li>Change it <span class="desc">hint: Type what to change</span></li></ul></div>
       <p class="note">→ the order is saved in .planning/design/ORDER.md. It can change any time ("let's do the look first"); BMUZ checks the hard rules, then:</p>
       <p class="b">New order of work: <span class="slot">[The Rulebook → Players &amp; Opponents → Look &amp; Sound]</span>. It's saved in .planning/design/ORDER.md, with why.</p>
     </div>
@@ -674,26 +674,27 @@ td.dot { text-align: center; }
   </article>
 
   <article class="step">
-    <header><span class="num">3.1</span><h4>Sketches, Round 1</h4><span class="kind you">you · play &amp; tune</span></header>
+    <header><span class="num">3.1</span><h4>Variation Sketches</h4><span class="kind you">you · play &amp; tune</span></header>
     <div class="script">
-      <p class="b"><b>Sketches, Round 1</b><br>Time to build the sketches on your list. A reminder: these are only sketches, small throwaway pages that each answer one question. We won't build the game from them, only from what they prove.</p>
+      <p class="b"><b>Variation Sketches</b><br>Time to build the sketches on your list. A reminder: these are only sketches, small throwaway pages that each answer one question. We won't build the game from them, only from what they prove.</p>
       <p class="b">Your list: <span class="slot">[S01 Ball speed feel · S02 Two score layouts]</span>. Before I build each one, here's how we'll know the answer:<br>· <span class="slot">[S01]</span>: <span class="slot">[you pick a speed that still feels readable after a minute]</span><br>· <span class="slot">[S02]</span>: <span class="slot">[you can read the score at a glance on a phone]</span></p>
-      <div class="box"><p class="bq">Build them in this order?</p><ul><li>Yes, build them</li><li>Change the order or the tests <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Build them in this order?</p><ul><li>Yes, build them</li><li>Change the order or the tests <span class="desc">hint: Type what to change</span></li></ul></div>
       <p class="note">→ each sketch is built, checked on phone and desktop, and added as a tab on the project page. Then:</p>
-      <p class="b"><b><span class="slot">[S01 Ball speed feel]</span></b> is ready: <span class="slot">[link]</span><br>It answers: <span class="slot">[which speed feels fast but readable?]</span><br>Try moving: <span class="slot">[Speed]</span> and <span class="slot">[Speed-up per hit]</span>. When a setting feels right, press "Copy values for Claude" and paste them here.</p>
-      <div class="box"><p class="bq">Did <span class="slot">[S01]</span> answer the question?</p><ul>
-        <li>Yes, keep what it showed <span class="desc">paste your values if you have them</span></li>
-        <li>Partly, try another way <span class="desc">next, tell me what to change</span></li>
-        <li>No, rethink it <span class="desc">it goes back to Open Questions</span></li></ul></div>
+      <p class="b"><b><span class="slot">[S01 Ball speed feel]</span></b> is ready. It answers: <span class="slot">[which speed feels fast but readable?]</span><br><span class="slot">[Try it now]</span><br>Try moving: <span class="slot">[Speed]</span> and <span class="slot">[Speed-up per hit]</span>. When it feels right, press ➤ Send to Claude. Want to tell me something first? Just type it here any time.</p>
+      <div class="box"><p class="bq">Did <span class="slot">[S01]</span> answer its question?</p><ul>
+        <li>Yes, keep these values</li>
+        <li>Partly <span class="desc">hint: Type what's off</span></li>
+        <li>No, it didn't answer it</li>
+        <li>Something to add <span class="desc">hint: Type your note</span></li></ul></div>
       <p class="note">→ added from Muzzy's direction, 2026-12-05 (F241): the core-loop sketch comes first (the board laid out, one whole turn playable); feel sketches are built only once it is kept. Each helper reads the GDD's rules for its moment and Platform &amp; Play first (a computer game is played with a mouse: drag and drop). When the creative says a sketch missed the mark, no values or Send are needed:</p>
       <div class="box"><p class="bq"><span class="slot">[S04]</span> missed the mark. What next?</p><ul>
         <li>Rework it <span class="desc">I'll say how I'd rebuild it first, from the GDD and your notes</span></li>
         <li>Move on <span class="desc">no values needed; it goes back to Open Questions</span></li>
-        <li>Something to add <span class="desc">next, type it</span></li></ul></div>
+        <li>Something to add <span class="desc">hint: Type your note</span></li></ul></div>
       <p class="b">Here's how I'd rebuild <span class="slot">[S04]</span>, from the GDD and what you said:<br>· <span class="slot">[drag a card from your hand onto a Planet]</span><br>· <span class="slot">[no Next button: the drop is the move]</span></p>
       <div class="box"><p class="bq">Rebuild <span class="slot">[S04]</span> this way?</p><ul>
         <li>Yes, rebuild it</li>
-        <li>Change it <span class="desc">next, tell me what</span></li>
+        <li>Change it <span class="desc">hint: Type what to change</span></li>
         <li>Move on <span class="desc">no rebuild; it goes back to Open Questions</span></li></ul></div>
       <p class="note">→ it is rebuilt by a fresh helper and shown again; the feel sketches follow the same way once the core loop is kept.</p>
       <p class="note">→ a question about numbers or odds gets a simulation or the math instead of a sketch:</p>
@@ -713,7 +714,7 @@ td.dot { text-align: center; }
       <p class="b">We start with the heart: the Flow. Your core loop was: <b><span class="slot">[You draw → you plant → you score → (again)]</span></b>.<br>Walk me through one turn, step by step, as if you were teaching a friend at the table.</p>
       <p class="note">→ BMUZ writes the Flow as numbered steps and shows it back:</p>
       <p class="b">Here's the Flow as I've written it:<br><span class="slot">[1. Draw two cards. 2. Plant one seed card or play one weather card. 3. …]</span><br>The full rulebook is on your project page now, as its own tab.</p>
-      <div class="box"><p class="bq">Is that how a turn goes?</p><ul><li>Yes</li><li>Change something <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Is that how a turn goes?</p><ul><li>Yes</li><li>Change something <span class="desc">hint: Type what to change</span></li></ul></div>
       <p class="note">→ then outward, one section at a time, each with the same Yes / Change check:</p>
       <ul class="pool">
         <li>How do you win, and how does a game end?</li>
@@ -787,7 +788,7 @@ td.dot { text-align: center; }
       <p class="b"><b>Look &amp; Sound</b><br>The style of the game, tested at the size it'll actually be played, before the full build.</p>
       <p class="b">Share any pictures or games whose look you love: paste links, or describe them.</p>
       <p class="b">From your references, here are <span class="slot">[3]</span> look sketches, side by side at real phone size: <span class="slot">[link]</span>.</p>
-      <div class="box"><p class="bq">Which look is closest?</p><ul><li><span class="slot">[A: …]</span></li><li><span class="slot">[B: …]</span></li><li><span class="slot">[C: …]</span></li><li>None yet <span class="desc">next, tell me what's missing</span></li></ul></div>
+      <div class="box"><p class="bq">Which look is closest?</p><ul><li><span class="slot">[A: …]</span></li><li><span class="slot">[B: …]</span></li><li><span class="slot">[C: …]</span></li><li>None yet <span class="desc">hint: Type what's missing</span></li></ul></div>
       <p class="b">How do the pieces move: slide, snap, fly, bounce?</p>
       <p class="b">What should it sound like? And is a simple placeholder sound good enough for the first playable version? Most games start that way.</p>
     </div>
@@ -822,7 +823,7 @@ td.dot { text-align: center; }
       <p class="b"><b>Blueprint Review</b><br>Before anything is built, one full read-through. Everything is on your project page:<br>· The GDD, start to end<br>· The rulebook and the content tables<br>· The technical plan (TDD)<br>· The roadmap, with the first sprint it would start with: <span class="slot">[three features]</span></p>
       <p class="b">From here we start building. That's a loop: build a few pieces, you play them, we tune, and again. You can still change anything; changes are logged, and big ones may move the roadmap.</p>
       <div class="box"><p class="bq">Ready to build?</p><ul>
-        <li>Not yet: change something <span class="desc">next, tell me what</span></li><li>Approve: start building</li></ul></div>
+        <li>Not yet: change something <span class="desc">hint: Type what to change</span></li><li>Approve: start building</li></ul></div>
     </div>
   </article>
 
@@ -859,7 +860,8 @@ td.dot { text-align: center; }
     <div class="script">
       <p class="b"><b>Setup</b><br>Now that we know what the game needs, I'll set up the project, the tools and any accounts. I'll check the current setup steps for each one first, since these services change often.</p>
       <p class="b">The game needs: <span class="slot">[the project and its backup on GitHub · web hosting · an online-play server]</span>. Most of it I can do myself. These need you to log in: <span class="slot">[GitHub · Cloudflare]</span>. I'll walk you through each, one step at a time.</p>
-      <p class="b">Step 1 of <span class="slot">[3]</span>: <span class="slot">[open github.com and sign in, or make a free account]</span>. Say "done" when you're in.</p>
+      <p class="b">Step 1 of <span class="slot">[3]</span>: <span class="slot">[open github.com and sign in, or make a free account]</span>.</p>
+      <div class="box"><p class="bq"><span class="slot">[the step above, as the card's question]</span></p><ul><li>Done <span class="desc">I'm in</span></li><li>Stuck <span class="desc">help me with this step</span></li><li>Ask me <span class="desc">hint: Type your question about this step</span></li></ul></div>
     </div>
   </article>
 
@@ -868,7 +870,7 @@ td.dot { text-align: center; }
     <div class="script">
       <p class="b"><b>The Roadmap</b><br>The whole journey ahead, on your project page: <span class="slot">[link]</span><br>· Milestones, in order: <span class="slot">[Vertical slice → Alpha → Beta → 1.0]</span><br>· Each one's features, and what each needs first<br>· A % for each milestone, which can drop when we add something; that's normal<br>· Ideas for Later, kept apart so nothing is lost</p>
       <p class="b">We'll look at it together at the start of each milestone, and whenever something big changes.</p>
-      <div class="box"><p class="bq">Start with <span class="slot">[the vertical slice]</span>?</p><ul><li>Yes, start building</li><li>Change the order first <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Start with <span class="slot">[the vertical slice]</span>?</p><ul><li>Yes, start building</li><li>Change the order first <span class="desc">hint: Type what to change</span></li></ul></div>
     </div>
   </article>
 
@@ -877,7 +879,7 @@ td.dot { text-align: center; }
     <div class="script">
       <p class="b"><b>Plan the Sprint</b> · Sprint <span class="slot">[3]</span> · <span class="slot">[Vertical slice]</span><br>Here's what I'd build next, <span class="slot">[3]</span> features:</p>
       <p class="b"><b><span class="slot">[F07 — Weather cards]</span></b><br>· You'll see: <span class="slot">[a storm cloud drift to a row and wilt its blooms]</span><br>· Done when: <span class="slot">[every weather card works by the rulebook, and you've played one game with them]</span><br>· Not doing yet: <span class="slot">[weather animations beyond the cloud]</span><br>· Needs from you: <span class="slot">[nothing]</span></p>
-      <div class="box"><p class="bq">Build this sprint?</p><ul><li>Yes, build it</li><li>Change it <span class="desc">next, tell me what</span></li></ul></div>
+      <div class="box"><p class="bq">Build this sprint?</p><ul><li>Yes, build it</li><li>Change it <span class="desc">hint: Type what to change</span></li></ul></div>
     </div>
     <p class="src">Plan card (what you'll see · done when · not doing · needs from you), sized to the work: Replit, Kiro, Devin planning practice.</p>
   </article>
@@ -896,7 +898,7 @@ td.dot { text-align: center; }
     <div class="script">
       <p class="b"><b><span class="slot">[F07 — Weather cards]</span> — ready for you to check</b><br>· What changed: <span class="slot">[3 lines, from the player's side]</span><br>· Try it: <span class="slot">[PC link]</span> · <span class="slot">[phone link]</span><br>· Try this: <span class="slot">[play a hail card on a full row]</span><br>· Checked: <span class="slot">[12 tests pass; screenshots on phone and desktop look right]</span></p>
       <div class="box"><p class="bq">Did <span class="slot">[sending a storm into a full row]</span> feel like <span class="slot">[a sneaky comeback]</span>?</p><ul>
-        <li>Yes, approve it</li><li>Close, needs tuning</li><li>Not right <span class="desc">next, tell me what feels off</span></li></ul></div>
+        <li>Yes, approve it</li><li>Close, needs tuning</li><li>Not right <span class="desc">hint: Type what feels off</span></li></ul></div>
     </div>
   </article>
 
@@ -990,7 +992,7 @@ td.dot { text-align: center; }
     <header><span class="num">5.4</span><h4>Build &amp; Share</h4><span class="kind gate">gate</span></header>
     <div class="script">
       <p class="b"><b>Build &amp; Share</b><br>The <span class="slot">[playable]</span> build is ready and tested on <span class="slot">[phone and desktop]</span>:<br>· For you: <span class="slot">[link]</span><br>· To share: <span class="slot">[link]</span></p>
-      <div class="box"><p class="bq">Share it?</p><ul><li>Share it <span class="desc">the share link goes live</span></li><li>Not yet <span class="desc">next, tell me what's missing</span></li></ul></div>
+      <div class="box"><p class="bq">Share it?</p><ul><li>Share it <span class="desc">the build goes live, ready to share</span></li><li>Not yet <span class="desc">hint: Type what's missing</span></li></ul></div>
     </div>
   </article>
 
